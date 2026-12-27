@@ -24,6 +24,6 @@ const LOADERS = [
     note.remove();
   } catch (err) {
     console.error(err);
-    note.textContent = 'Something went wrong loading the family tree. Please reload; if the problem continues, sign in again, and if that fails the data may need fixing (see the browser console).';
+    note.textContent = 'Something went wrong loading the family tree. Please reload; if the problem continues, the data may need fixing (see the browser console).';
   }
 })();

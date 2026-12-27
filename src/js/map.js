@@ -468,6 +468,7 @@ import { groupPlaces, label, radius, regionOf, ribbons, shoreOf, unitOf } from '
     // ---------- story ----------
     var STORY = MAP.chapters;
     STORY.sort(function (a, b) { return a.y - b.y; });
+    document.getElementById('mp-story-btn').hidden = !STORY.length;
     var EXTRA_VIEWS = MAP.extraViews;
     function startStory() {
       if (S.playing) { S.onEnd = null; stopPlay(); }

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import * as routes from '../src/js/routes.js';
+import { FAMILY } from '#family/index.js';
+import { formatRoute, parseRoute } from '../src/js/routes.js';
 
-const { parseRoute, formatRoute } = routes;
+const { home, chart: { slug } } = FAMILY;
 describe('links', () => {
-  it.each(['#tree/fan/william', '#tree/chart', '#tree/tregarth/k20', '#artifacts', '#timeline/all', '#places', '#places/list', '#stories/tregarth/4', '#notes', '#tree/fan/juniper~p.william', '#artifacts~a.quilt'])('reads and writes %s', (h) => expect(formatRoute(parseRoute(h))).toBe(h));
-  it('opens the home person’s fan when there is no link', () => expect(parseRoute('')).toEqual({ view: 'tree', layout: 'fan', id: 'juniper' }));
+  it.each([`#tree/fan/${home}`, '#tree/chart', `#tree/${slug}/k1`, '#artifacts', '#timeline/all', '#places', '#places/list', '#stories/a-story/4', '#notes', `#tree/fan/${home}~p.someone`, '#artifacts~a.a-letter'])('reads and writes %s', (h) => expect(formatRoute(parseRoute(h))).toBe(h));
+  it('opens the home person’s fan when there is no link', () => expect(parseRoute('')).toEqual({ view: 'tree', layout: 'fan', id: home }));
 });

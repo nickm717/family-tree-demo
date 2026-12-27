@@ -20,6 +20,7 @@ export const PAGE = {
       @media (max-width: 1000px) { .demo-badge span { display: none; } }
       @media (max-width: 350px) { .demo-badge { position: absolute; top: calc(100% - 10px); left: 12px; padding: 2px 7px; font-size: 0.72rem; pointer-events: none; } }
     </style>`,
+  their: FAMILY.their,
   chartFounders: FAMILY.chart.short.replace('&', '&amp;'),
   chartTitle: FAMILY.chart.title,
   chartAbout: 'Jenifer Tregarth’s 1958 chart lists everyone descended from Jory Tregarth and Morwenna Nance of Cornwall, Juniper’s 4× great-grandparents. Pick anyone to see their children; the green ones are Juniper’s own line.',

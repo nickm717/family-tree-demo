@@ -1,3 +1,4 @@
+import { FAMILY } from '#family/index.js';
 import { ARTIFACTS, K, KLINK, MD, P } from './state.js';
 import { el, refName } from './helpers.js';
 import { current, href, onRoute, openItem } from './nav.js';
@@ -97,7 +98,7 @@ onRoute((r) => {
     return a;
   }));
 });
-export const SIDE_WORDS = { f: ' on her father’s side', m: ' on her mother’s side' };
+export const SIDE_WORDS = { f: ` on ${FAMILY.their} father’s side`, m: ` on ${FAMILY.their} mother’s side` };
 
 let drawn;
 export function showArtifacts(r, prev) {

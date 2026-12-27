@@ -15,7 +15,7 @@ const copyOfData = () => {
 describe('createPerson', () => {
   it('creates a file that passes validation', () => {
     const root = copyOfData();
-    const path = createPerson(root, { id: 'zz1', name: 'Test Person', f: 'theo' });
+    const path = createPerson(root, { id: 'zz1', name: 'Test Person', f: readDataDir(root).config.rootId });
     expect(path.endsWith('people/zz1.json')).toBe(true);
     expect(validateData(readDataDir(root)).errors).toEqual([]);
   });

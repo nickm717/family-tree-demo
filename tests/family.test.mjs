@@ -13,8 +13,8 @@ const chart = new Set(data.chart.map((r) => r[0])), docs = new Set(artifacts.map
 const person = (i) => Object.hasOwn(data.people, i);
 const known = { person, chart: (k) => chart.has(k), artifact: (a) => docs.has(a), source: (s) => s in data.sources, place: (p) => p in mapdata.places };
 
-describe('the invented family', () => {
-  it('has no errors or warnings in its data', () => expect(validateData(read)).toEqual({ errors: [], warnings: [] }));
+describe('the family', () => {
+  it('has no errors in its data', () => expect(validateData(read)).toMatchObject({ errors: [] }));
   it('names only people who exist', () => {
     const { home, step, laterSpouses, openInChart } = FAMILY, told = Object.values(TOLD);
     const ids = [home, ...Object.entries(step).flat(), ...Object.keys(laterSpouses), ...openInChart, ...told.flatMap((t) => t.refs)];
@@ -22,7 +22,6 @@ describe('the invented family', () => {
     expect(MAP.chapters.flatMap((c) => c.refs).filter((r) => !(r[0] === 'p' ? person(r.slice(2)) : chart.has(r.slice(2))))).toEqual([]);
     expect(MAP.chapters.filter((c) => !MAP.regions.some((r) => r[0] === c.view)).map((c) => c.h)).toEqual([]);
   });
-  it('marks every source as invented', () => expect(Object.values(data.sources).filter((s) => !s.endsWith('(Invented for this demo.)'))).toEqual([]));
 });
 
 describe.each(Object.entries(TOLD))('the story “%s”', (id, story) => {

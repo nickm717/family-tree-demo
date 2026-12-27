@@ -7,13 +7,14 @@
     "#family/*": "./src/family/*"
   },
   "scripts": {
-    "validate": "node scripts/validate.mjs",
-    "build:data": "node scripts/build-data.mjs",
-    "new-person": "node scripts/new-person.mjs",
     "dev": "npm run build:data && vite",
     "build": "npm run validate && npm run build:data && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "validate": "node scripts/validate.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "new-family": "node scripts/new-family.mjs",
+    "new-person": "node scripts/new-person.mjs"
   },
   "devDependencies": {
     "vite": "^8.3.4",

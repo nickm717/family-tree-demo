@@ -29,7 +29,7 @@ import { openOnChart, openPerson } from './nav.js';
       var g = ch.length - 1, male = P[ch[g - 1]].f === id;
       var side = ch[1] === P[ROOT].f ? 'father’s side' : 'mother’s side';
       if (g === 1) return FAMILY.name + '’s ' + (male ? 'father' : 'mother');
-      return FAMILY.name + '’s ' + genWord(g, male) + ', on her ' + side;
+      return FAMILY.name + '’s ' + genWord(g, male) + ', on ' + FAMILY.their + ' ' + side;
     }
     var par = P[p.f] || P[p.m];
     if (par) return 'Sibling of ' + shortOf(kidsOf[p.f || p.m].filter(function (k) { return k !== id && isAnc(k); })[0] || '') ;

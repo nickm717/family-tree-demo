@@ -133,7 +133,7 @@ const visuals = {
         if (j) text.append(' and ');
         text.append(personBtn(id));
       });
-      text.append(el('span', 'meta', ids[0] === FAMILY.home ? FAMILY.born : relation(ids[0]).replace(/, on her .*$/, '').replace(/(father|mother)$/, (w) => (ids.length > 1 ? 'parents' : w))));
+      text.append(el('span', 'meta', ids[0] === FAMILY.home ? FAMILY.born : relation(ids[0]).replace(/, on (her|his|their) .*$/, '').replace(/(father|mother)$/, (w) => (ids.length > 1 ? 'parents' : w))));
       li.append(marks, text); ol.append(li);
     });
     return ol;

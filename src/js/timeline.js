@@ -52,6 +52,8 @@ function draw(r) {
     return li;
   }));
   line.classList.toggle('one', !!r.side);
+  rail.hidden = !groups.length;
+  if (!groups.length) { marks = []; rail.replaceChildren(); document.getElementById('tl-sub').textContent = 'Nothing dated yet.'; return; }
   document.getElementById('tl-sub').textContent = `From ${groups[0].year} to ${FAMILY.name}${SIDE_WORDS[r.side] ? ',' + SIDE_WORDS[r.side] : ''}. ` + (r.mode === 'all' ? 'Every dated birth, death and move, with the stories and artifacts among them.' : 'Stories, documents and records, each at its year.');
 
   marks = decades(groups);
@@ -79,6 +81,7 @@ function goTo(year) {
 }
 let now;
 function mark() {
+  if (!marks.length) return;
   const end = view.scrollTop + view.clientHeight >= view.scrollHeight - 2;
   now = pin ?? (end && view.scrollTop > 0 ? marks.at(-1).decade : Math.floor(+yearHere().dataset.year / 10) * 10);
   const i = marks.findIndex((m) => m.decade === now), { count } = marks[i];
@@ -114,11 +117,11 @@ rail.addEventListener('keydown', (e) => {
 export function showTimeline(r, prev) {
   const key = (r.mode || '') + '/' + (r.side || ''), here = prev?.view === 'timeline';
   if (drawn !== key) {
-    const year = here && view.scrollTop > 0 ? +yearHere().dataset.year : null;
+    const year = here && marks.length && view.scrollTop > 0 ? +yearHere().dataset.year : null;
     draw(r); drawn = key; pin = null;
     // Changing what is shown keeps the year you were at
     view.scrollTop = 0;
-    if (year) goTo(year);
+    if (year && marks.length) goTo(year);
   }
   mark();
 }

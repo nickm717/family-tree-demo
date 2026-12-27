@@ -1,3 +1,5 @@
+import { FAMILY } from '#family/index.js';
+import { MAP } from '#family/map.js';
 import { P, ROOT } from './state.js';
 import { el } from './helpers.js';
 import { href, openRef, reducedMotion } from './nav.js';
@@ -48,8 +50,10 @@ import { drawing } from './story-art.js';
     var host = document.getElementById('story-list');
     while (host.children.length > 1) host.removeChild(host.lastChild);
     STORIES.forEach(function (x) { host.appendChild(cover(x)); });
+    if (!STORIES.length) host.appendChild(el('p', '', 'No stories yet.'));
     if (!DEEP.watched) { DEEP.watched = true; addEventListener('scroll', wake, { passive: true, capture: true }); addEventListener('resize', wake); }
     wake();
+    if (!MAP.chapters.length) return;
     var m = el('a', 'story card map-walk'); m.href = '#places'; m.appendChild(el('h3', '', 'The whole family on the map')); m.appendChild(el('p', '', walk)); host.appendChild(m);
   }
   function renderOrigins() {
@@ -58,8 +62,8 @@ import { drawing } from './story-art.js';
     var anc = {}; (function w(i) { if (!i || anc[i] || !P[i]) return; anc[i] = 1; w(P[i].f); w(P[i].m); })(ROOT); delete anc[ROOT];
     var G = {}, total = 0, withPlace = 0;
     Object.keys(anc).forEach(function (i) { total++; var r = P[i].region; if (!r) return; withPlace++; (G[r] = G[r] || []).push(i); });
-    host.appendChild(el('p', '', withPlace + ' of her ' + total + ' known ancestors have a recorded birthplace. Tap a place to see who was born there.'));
-    var keys = Object.keys(G).sort(function (a, b) { return G[b].length - G[a].length; }), max = G[keys[0]].length;
+    host.appendChild(el('p', '', withPlace + ' of ' + FAMILY.their + ' ' + total + ' known ancestors have a recorded birthplace.' + (withPlace ? ' Tap a place to see who was born there.' : '')));
+    var keys = Object.keys(G).sort(function (a, b) { return G[b].length - G[a].length; }), max = G[keys[0]]?.length;
     keys.forEach(function (k) {
       var b = el('button', 'orow'); b.type = 'button';
       b.appendChild(el('span', 'on', k)); b.appendChild(el('span', 'oc', G[k].length));

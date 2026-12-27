@@ -2,10 +2,11 @@
 // Replace this folder and data/ to show another family.
 export const FAMILY = {
   home: 'juniper', name: 'Juniper', site: 'Juniper’s Family Tree', born: 'Born in 2024',
+  their: 'her', // her, his or their
   storyNote: 'This family is invented, and so are its records. The pictures are imagined. The notes on wider history are real.',
-  step: { isla: 'dana' },
-  laterSpouses: { renzo: ['m.2 Dana (Whitlock) Marchetti'] },
-  openInChart: ['theo', 'isla', 'callum', 'ingrid', 'renzo', 'eleni', 'dana'],
+  step: { isla: 'sylvie' },
+  laterSpouses: { renzo: ['m.2 Sylvie (Whitlock) Marchetti'] },
+  openInChart: ['theo', 'isla', 'callum', 'ingrid', 'renzo', 'eleni', 'sylvie'],
   road: { was: 'HIGH STREET', now: 'HIGH STREET', below: '', alt: 'A drawing of a street of brick and plaster houses.' },
   chart: {
     slug: 'tregarth', title: 'Tregarth descendants', name: 'Tregarth chart', surname: 'Tregarth',
