@@ -206,6 +206,7 @@ function choose(id) {
 }
 function press(path) {
   const { id } = items[path];
+  if (current().layout === 'depth' && id !== ROOT) { picked = path; rove(path); go({ view: 'tree', layout: 'depth', id }); return; }
   picked = path; // someone who appears twice lights only the line that was pressed
   rove(path);
   if (current().open === 'p:' + id) choose(id); else openPerson(id);
@@ -284,18 +285,18 @@ function turn(to) {
 
 // ---------- the view ----------
 function show(route, prev) {
-  const who = route.open?.[0] === 'p' ? route.open.slice(2) : null;
-  if (who && isPhone()) {
+  const deep = route.layout === 'depth', who = deep ? route.id : route.open?.[0] === 'p' ? route.open.slice(2) : null;
+  if (who && isPhone() && !deep) {
     // A link made on a laptop can name someone past the phone's five generations
     const better = rootFor(P, who, deepest(), route.id);
     if (better !== route.id) { recentre(better); return; }
   }
   const from = root;
   let turned = false;
-  root = route.id;
+  root = deep ? ROOT : route.id;
   if (who && root === ROOT && line[who] && isPhone() && line[who].path[0] !== side) { side = line[who].path[0]; turned = true; }
   if (from !== root) { picked = null; spot = ''; }
-  if (from !== root || turned || !cells.length || prev?.layout !== 'fan') draw(from !== root || turned);
+  if (from !== root || turned || !cells.length || !['fan', 'depth'].includes(prev?.layout)) draw(from !== root || turned);
   // The profile hands focus back to what opened it; if that has gone, use the person it was about
   if (!who && prev?.open && document.activeElement === document.body) rove(items[picked] ? picked : spot, true);
   choose(who);
@@ -307,10 +308,22 @@ new ResizeObserver(() => {
 
 // Bring someone into view and open their profile
 function reveal(id) {
-  const r = current(), from = r.layout === 'fan' ? r.id : ROOT, to = rootFor(P, id, deepest(), from);
+  const r = current();
+  if (r.layout === 'depth' && line[id]) { go({ view: 'tree', layout: 'depth', id }); return; }
+  const from = r.layout === 'fan' ? r.id : ROOT, to = rootFor(P, id, deepest(), from);
   if (r.layout !== 'fan' || to !== r.id) go({ view: 'tree', layout: 'fan', id: to });
   openPerson(id);
 }
 
-const FAN = { show, reveal };
+// For the 3D version (depth.js): where someone's wedge is on the screen, and whether the fan is out of use beneath it
+function spotOf(path) {
+  const c = items[path]?.cell, [x, y] = c ? at((c.r0 + c.r1) / 2, (c.a0 + c.a1) / 2) : [0, 0];
+  return { x: T.x + x * T.k, y: T.y + y * T.k, size: Math.max(40, (c ? c.r1 - c.r0 : 100) * T.k) };
+}
+function asleep(on) {
+  svg.parentElement.inert = on;
+  if (!on) rove(items[picked] ? picked : spot, !view.hidden);
+}
+
+const FAN = { show, reveal, spot: spotOf, asleep };
 export { FAN };

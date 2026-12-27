@@ -1,5 +1,6 @@
 import { FAMILY } from '#family/index.js';
 import { FAN } from './fan.js';
+import { DEPTH } from './depth.js';
 import { FC } from './chart.js';
 import { MAPV } from './map.js';
 import { showArtifacts } from './artifacts.js';
@@ -16,7 +17,7 @@ import { popover } from './popover.js';
 const views = document.querySelectorAll('.view'), tabs = document.querySelectorAll('#tabs a'), layouts = document.querySelectorAll('[data-layout]'), maps = document.querySelectorAll('#map-views a'), modes = document.querySelectorAll('#time-views a'), pages = document.querySelectorAll('#site-menu [data-page]');
 let centre = FAMILY.home;
 const CHART = FAMILY.chart.slug;
-const TITLES = { fan: 'Fan', chart: 'Family chart', [CHART]: FAMILY.chart.title, artifacts: 'Artifacts', timeline: 'Timeline', places: 'Places', stories: 'Stories', notes: 'Research notes' };
+const TITLES = { fan: 'Fan', depth: 'Fan in 3D', chart: 'Family chart', [CHART]: FAMILY.chart.title, artifacts: 'Artifacts', timeline: 'Timeline', places: 'Places', stories: 'Stories', notes: 'Research notes' };
 const once = (fn) => { let done; return () => { if (!done) { done = true; fn(); } }; };
 const stories = once(renderStories), origins = once(renderOrigins), notes = once(renderResearch);
 const mark = (links, key, on) => links.forEach((a) => (a.dataset[key] === on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
@@ -28,11 +29,11 @@ const keyOf = (r) => r.layout || (told(r) ? 'story' : r.view);
 onRoute((r, prev) => {
   const key = keyOf(r), same = prev && key === keyOf(prev);
   if (!same) {
-    views.forEach((v) => { v.hidden = v.dataset.view !== key; });
+    views.forEach((v) => { v.hidden = v.dataset.view !== (key === 'depth' ? 'fan' : key); });
     mark(tabs, 'view', key === CHART ? '' : r.view);
     mark(layouts, 'layout', key);
     mark(pages, 'page', key);
-    document.getElementById('layouts').hidden = key !== 'fan' && key !== 'chart';
+    document.getElementById('layouts').hidden = !['fan', 'depth', 'chart'].includes(key);
     document.getElementById('map-views').hidden = key !== 'places';
     document.getElementById('time-views').hidden = key !== 'timeline';
     document.title = (told(r)?.title ?? TITLES[key]) + ' · ' + FAMILY.site;
@@ -46,6 +47,7 @@ onRoute((r, prev) => {
   layouts.forEach((a) => { a.href = href({ view: 'tree', layout: a.dataset.layout, id: a.dataset.layout === 'fan' ? centre : undefined, open: r.view === 'tree' && key !== CHART ? r.open : undefined }); });
   const moved = !same || r.id !== prev.id || r.hl !== prev.hl;
   if (key === 'fan') FAN.show(r, prev);
+  else if (key === 'depth') { FAN.show(r, prev); DEPTH.show(r); }
   else if (key === 'chart') FC.show(r);
   else if (moved) {
     if (key === CHART) renderDescendants(r.id, r.hl);

@@ -12,6 +12,7 @@ const LOADERS = [
   () => import('./viewer.js'),
   () => import('./timeline.js'),
   () => import('./fan.js'),
+  () => import('./depth.js'),
   () => import('./search.js'),
   () => import('./story-player.js'),
   () => import('./router.js'),

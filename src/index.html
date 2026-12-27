@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/styles/app.css">
 <link rel="stylesheet" href="/styles/profile.css">
 <link rel="stylesheet" href="/styles/fan.css">
+<link rel="stylesheet" href="/styles/depth.css">
 <link rel="stylesheet" href="/styles/artifacts.css">
 <link rel="stylesheet" href="/styles/timeline.css">
 <link rel="stylesheet" href="/styles/story.css">
@@ -31,6 +32,7 @@
         <a href="#tree/chart" data-layout="chart">Family chart</a>
       </div>
       <a href="#tree/{{chartSlug}}/k0" data-page="{{chartSlug}}">{{chartTitle}}</a>
+      <a href="#tree/depth" data-page="depth">Fan in 3D (preview)</a>
       <a href="#notes" data-page="notes">Research notes</a>
       <p>{{privacy}}</p>
     </div>
@@ -70,7 +72,7 @@
           <a class="fan-home" id="fan-home" href="#tree/fan/{{home}}" hidden>&lsaquo; {{back}}</a>
         </div>
       </div>
-      <svg class="fan" id="fan" role="group" aria-label="Fan chart. Use the arrow keys to move between people and Enter to read about them."><g id="fan-move"></g></svg>
+      <div class="fan-tip"><svg class="fan" id="fan" role="group" aria-label="Fan chart. Use the arrow keys to move between people and Enter to read about them."><g id="fan-move"></g></svg></div>
       <p class="fan-none" id="fan-none" hidden>Parents not yet found</p>
       <div class="zoom-bar" role="group" aria-label="Zoom">
         <button type="button" class="ctl" id="fan-out" aria-label="Zoom out">&minus;</button>
