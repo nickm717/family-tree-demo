@@ -4,7 +4,7 @@ A family tree website you can make your own: fan and family charts, profiles tha
 
 **The family is fictional.** Juniper Fenwick, her relatives, and all their records and documents were invented to show how it works. The towns are real, and so are the “wider history” notes in the stories, which link to their sources.
 
-[See the demo](https://family-tree-demo-amber.vercel.app)
+[See the demo](https://family-tree-demo-neon.vercel.app)
 
 ## Use it for your family
 
