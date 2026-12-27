@@ -25,6 +25,11 @@
 .dp-rel, .dp-fact { font: 400 1.05rem/1.3 var(--f-ui); }
 .dp-rel:empty { display: none; }
 .dp-more { margin-top: auto; padding-top: 6px; }
+/* A paler wash of the panel's own colour */
+.dp-more .tb { border-color: transparent; background: color-mix(in oklch, var(--tint) 32%, var(--card)); }
+.dp-more .tb:hover { background: var(--card); }
+.home .dp-more .tb { background: var(--desk); }
+.home .dp-more .tb:hover { background: var(--rule); }
 
 /* The ground they stand on, ruled off in decades. It goes at once when the fan comes back. */
 #v-fan:not(.deep) :is(.dp-floor, .dp-sign) { opacity: 0 !important; transition: opacity 120ms; }

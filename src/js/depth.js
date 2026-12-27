@@ -31,10 +31,11 @@ const fact = (word, date, place) => { if (!date && !place) return null; const p 
 function panel(id, i) {
   const p = P[id], path = line[id]?.path ?? '', box = el('article', 'dp-panel'), inner = el('div', 'dp-in'), name = fanName(P, id);
   box.style.setProperty('--tint', path ? tint(path.slice(0, 2), path.length) : 'var(--card)');
+  box.classList.toggle('home', !path);
   const h = el('h3'); h.append(name.first, name.first ? el('br') : '', name.last);
   inner.append(el('p', 'dp-rel', id === ROOT ? '' : relation(id)));
   [fact('Born', p.b, p.bp), fact('Died', p.d, p.dp)].forEach((f) => f && inner.append(f));
-  const more = el('div', 'dp-more'); const about = ctl('More', () => openPerson(id), 'tb strong'); about.setAttribute('aria-label', 'More about ' + p.name); more.append(about);
+  const more = el('div', 'dp-more'); const about = ctl('More', () => openPerson(id), 'tb'); about.setAttribute('aria-label', 'More about ' + p.name); more.append(about);
   inner.append(more); box.append(h, el('p', 'dp-years', years(p)), inner);
   box.addEventListener('click', (e) => { if (!dragged && !e.target.closest('button')) focus(i); });
   return { id, box, inner, path };
