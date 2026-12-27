@@ -206,7 +206,7 @@ function choose(id) {
 }
 function press(path) {
   const { id } = items[path];
-  if (current().layout === 'depth' && id !== ROOT) { picked = path; rove(path); go({ view: 'tree', layout: 'depth', id }); return; }
+  if (current().layout === 'depth') { picked = path; rove(path); go({ view: 'tree', layout: 'depth', id }); return; }
   picked = path; // someone who appears twice lights only the line that was pressed
   rove(path);
   if (current().open === 'p:' + id) choose(id); else openPerson(id);
@@ -325,5 +325,5 @@ function asleep(on) {
   if (!on) rove(items[picked] ? picked : spot, !view.hidden);
 }
 
-const FAN = { show, reveal, spot: spotOf, asleep };
+const FAN = { show, reveal, spot: spotOf, asleep, chosen: (id) => (items[picked]?.id === id ? picked : null) };
 export { FAN };

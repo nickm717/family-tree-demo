@@ -62,7 +62,7 @@ export function cleanRoute(route, has) {
   const known = (r) => r && { p: has.person, k: has.chart, l: has.region, m: places }[r[0]](r.slice(2)) ? r : undefined;
   const r = { ...route, open: known(route.open), item: route.item && has.artifact(route.item) ? route.item : undefined };
   if (r.layout === 'fan') r.id = has.person(r.id) ? r.id : HOME;
-  else if (r.layout === 'depth') r.id = has.person(r.id) && r.id !== HOME ? r.id : undefined; // nobody chosen yet: the flat fan
+  else if (r.layout === 'depth') r.id = has.person(r.id) ? r.id : undefined; // nobody chosen yet: the flat fan
   else if (r.layout === CHART) { r.id = has.chart(r.id) ? r.id : FIRST; r.hl = has.chart(r.hl) ? r.hl : undefined; }
   else if (r.view === 'stories') {
     r.id = /^[a-z-]+$/.test(r.id) ? r.id : undefined;
