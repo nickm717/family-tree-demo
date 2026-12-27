@@ -1,0 +1,29 @@
+{
+  "id": "jory",
+  "name": "Jory Tregarth",
+  "b": "about 1834",
+  "bp": "St Agnes, Cornwall, England",
+  "d": "2 Sep 1902",
+  "dp": "Redruth, Cornwall, England",
+  "f": "petrok",
+  "m": "jenna",
+  "conf": "rec",
+  "short": "",
+  "notes": [
+    "A tin miner. In the 1861 census he is living near Redruth with his wife and two small children.",
+    "Never left Cornwall, though all five of his surviving children did."
+  ],
+  "src": [
+    "redruth-bap",
+    "redruth-cen",
+    "tregarth-chart"
+  ],
+  "open": [
+    "Which mine did Jory work in? The census says only “tin miner.”"
+  ],
+  "chart": "k0",
+  "aka": "",
+  "rel": "",
+  "spouse": [],
+  "region": "England"
+}

@@ -1,0 +1,231 @@
+[
+  {
+    "id": "jory-marriage-1857",
+    "title": "Marriage of Jory Tregarth and Morwenna Nance",
+    "date": "26 Sep 1857",
+    "place": "Redruth, Cornwall",
+    "kind": "record",
+    "people": [
+      "jory",
+      "morwenna"
+    ],
+    "src": [
+      "redruth-bap"
+    ],
+    "says": "Jory Tregarth, of full age, miner, son of Petrok Tregarth, fisherman; and Morwenna Nance, 19, spinster. He signed; she made her mark.",
+    "matters": "It names Jory’s father, which joins the Redruth family to St Agnes."
+  },
+  {
+    "id": "william-baptism-1867",
+    "title": "Baptism of William Tregarth",
+    "date": "17 Feb 1867",
+    "place": "Redruth, Cornwall",
+    "kind": "record",
+    "people": [
+      "william",
+      "jory",
+      "morwenna"
+    ],
+    "src": [
+      "redruth-bap"
+    ],
+    "says": "William, son of Jory and Morwenna Tregarth, miner, born 21 January."
+  },
+  {
+    "id": "tregarth-marriage-1894",
+    "title": "Marriage of William Tregarth and Clara Boone",
+    "date": "12 Jun 1894",
+    "place": "Halifax, Nova Scotia",
+    "kind": "record",
+    "people": [
+      "william",
+      "clara"
+    ],
+    "src": [
+      "ns-civil"
+    ],
+    "says": "William Tregarth, 27, carpenter, born in Cornwall, son of Jory and Morwenna; and Clara Boone, 24, of Halifax.",
+    "matters": "The first record of William in Canada, ten years after he landed. It names both his parents.",
+    "image": "tregarth-marriage-1894.webp"
+  },
+  {
+    "id": "fiddle-1926",
+    "title": "Label inside Olav’s fiddle",
+    "date": "1926",
+    "place": "Bergen, Norway",
+    "kind": "family",
+    "people": [
+      "olav",
+      "ingrid"
+    ],
+    "src": [
+      "answers"
+    ],
+    "says": "A repairer’s label, dated Bergen, March 1926, a month before Olav sailed."
+  },
+  {
+    "id": "vittorio-arrival-1912",
+    "title": "Vittorio Marchetti lands in Boston",
+    "date": "9 Apr 1912",
+    "place": "Boston, Massachusetts",
+    "kind": "record",
+    "people": [
+      "vittorio"
+    ],
+    "src": [
+      "vittorio-list"
+    ],
+    "says": "Vittorio Marchetti, 18, single, baker, last living in Lucca. Going to his cousin on Salem Street. He had eleven dollars.",
+    "matters": "It gives his age, his trade and the street where the bakery later stood.",
+    "image": "vittorio-arrival-1912.webp"
+  },
+  {
+    "id": "halifax-census-1911",
+    "title": "The Tregarths in the 1911 census",
+    "date": "Jun 1911",
+    "place": "Halifax, Nova Scotia",
+    "kind": "record",
+    "people": [
+      "william",
+      "clara",
+      "morwenna",
+      "edmund",
+      "loveday",
+      "piran",
+      "jenifer"
+    ],
+    "src": [
+      "cen11"
+    ],
+    "says": "Seven people in one house: William and Clara, their three children, his mother and his youngest sister.",
+    "matters": "The only record with Morwenna under a Canadian roof."
+  },
+  {
+    "id": "loveday-letter-1917",
+    "title": "Loveday’s letter about the explosion",
+    "date": "19 Dec 1917",
+    "place": "Halifax, Nova Scotia",
+    "kind": "family",
+    "people": [
+      "loveday",
+      "edmund",
+      "k:k3"
+    ],
+    "src": [
+      "loveday-letters"
+    ],
+    "says": "“We have boards where the windows were, and Father has made a door out of the dresser. Edmund says every clock in the shop stopped at once. We are all here, which is more than most can say.”",
+    "matters": "It is the only first-hand account of that day in the family.",
+    "image": "loveday-letter-1917.webp"
+  },
+  {
+    "id": "morwenna-stone",
+    "title": "Gravestone of Morwenna Tregarth",
+    "date": "8 Feb 1914",
+    "place": "Halifax, Nova Scotia",
+    "kind": "headstone",
+    "people": [
+      "morwenna"
+    ],
+    "src": [
+      "morwenna-stone"
+    ],
+    "says": "Morwenna, wife of Jory Tregarth of Redruth. Born 1842, died 8 February 1914.",
+    "matters": "The birth year is four years later than her baptism.",
+    "image": "morwenna-stone.webp"
+  },
+  {
+    "id": "kallis-directory",
+    "title": "Manolis in the Lowell directories",
+    "date": "1915–1938",
+    "place": "Lowell, Massachusetts",
+    "kind": "published",
+    "people": [
+      "manolis"
+    ],
+    "src": [
+      "lowell-dir"
+    ],
+    "says": "Listed as “Kallis, Emmanuel, loom fixer” until 1931, and as Kallistakis after that."
+  },
+  {
+    "id": "wedding-cloth-1925",
+    "title": "Chrysoula’s wedding cloth",
+    "date": "1925",
+    "place": "Lowell, Massachusetts",
+    "kind": "family",
+    "people": [
+      "chrysoula",
+      "manolis"
+    ],
+    "src": [
+      "answers"
+    ],
+    "says": "White linen with a red border, both sets of initials and the year."
+  },
+  {
+    "id": "tregarth-chart",
+    "title": "The Tregarth chart",
+    "date": "1958",
+    "place": "Halifax, Nova Scotia",
+    "kind": "family",
+    "people": [
+      "jenifer",
+      "jory",
+      "morwenna"
+    ],
+    "src": [
+      "tregarth-chart"
+    ],
+    "says": "Everyone descended from Jory and Morwenna, on four continents, in Jenifer’s hand.",
+    "matters": "The whole descendants page comes from it. Her nephews and nieces were still writing to correct it years later.",
+    "image": "tregarth-chart.webp"
+  },
+  {
+    "id": "quilt",
+    "title": "The family quilt",
+    "date": "1978–1981",
+    "place": "Halifax, Nova Scotia",
+    "kind": "family",
+    "people": [
+      "rosalind",
+      "magnus",
+      "hattie",
+      "callum"
+    ],
+    "src": [
+      "quilt"
+    ],
+    "says": "Forty-two squares, each with a name and a year. One is blank, with a pin still in it."
+  },
+  {
+    "id": "bakery-ad-1934",
+    "title": "Advertisement for the Marchetti bakery",
+    "date": "1934",
+    "place": "Boston, Massachusetts",
+    "kind": "published",
+    "people": [
+      "vittorio",
+      "assunta"
+    ],
+    "src": [
+      "answers"
+    ],
+    "says": "“Bread at five, and not a minute later.”"
+  },
+  {
+    "id": "peder-burial-1907",
+    "title": "Peder Solheim, lost at sea",
+    "date": "Feb 1907",
+    "place": "Svolvær, Norway",
+    "kind": "record",
+    "people": [
+      "peder",
+      "olav"
+    ],
+    "src": [
+      "norway-par"
+    ],
+    "says": "Peder Solheim, fisherman, about 42, did not come back from the winter fishing. No burial."
+  }
+]

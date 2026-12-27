@@ -1,0 +1,66 @@
+{
+  "quilt": {
+    "type": "family",
+    "origin": "family"
+  },
+  "answers": {
+    "type": "family",
+    "origin": "family"
+  },
+  "tregarth-chart": {
+    "type": "family",
+    "origin": "chart"
+  },
+  "loveday-letters": {
+    "type": "family",
+    "origin": "letters"
+  },
+  "ns-civil": {
+    "type": "primary",
+    "origin": "ns-civil"
+  },
+  "cen11": {
+    "type": "primary",
+    "origin": "cen11"
+  },
+  "redruth-bap": {
+    "type": "primary",
+    "origin": "redruth-bap"
+  },
+  "redruth-cen": {
+    "type": "primary",
+    "origin": "redruth-cen"
+  },
+  "whitby-bap": {
+    "type": "derivative",
+    "origin": "whitby-bap"
+  },
+  "norway-par": {
+    "type": "primary",
+    "origin": "norway-par"
+  },
+  "lucca-civil": {
+    "type": "primary",
+    "origin": "lucca-civil"
+  },
+  "ma-civil": {
+    "type": "primary",
+    "origin": "ma-civil"
+  },
+  "vittorio-list": {
+    "type": "primary",
+    "origin": "vittorio-list"
+  },
+  "lowell-dir": {
+    "type": "published",
+    "origin": "lowell-dir"
+  },
+  "morwenna-stone": {
+    "type": "derivative",
+    "origin": "morwenna-stone"
+  },
+  "web-tree": {
+    "type": "tree",
+    "origin": "web-tree"
+  }
+}

@@ -1,0 +1,272 @@
+[
+  [
+    "k0",
+    "",
+    "Jory Tregarth & Morwenna Nance",
+    "Jory 1834–1902 · Morwenna 1838–1914",
+    "",
+    "Married in Redruth in 1857. Six children, five of whom grew up.",
+    "",
+    1
+  ],
+  [
+    "k1",
+    "k0",
+    "Petroc Tregarth",
+    "3 May 1858 – 7 Jun 1931",
+    "m. Honor Rowe",
+    "Copper miner. Went to South Australia in 1879",
+    "",
+    0
+  ],
+  [
+    "k2",
+    "k1",
+    "Digory Tregarth",
+    "11 Oct 1883 – 2 Feb 1950",
+    "m. Pearl Hammill",
+    "",
+    "",
+    0
+  ],
+  [
+    "k6",
+    "k2",
+    "Lowen Tregarth",
+    "4 Jul 1910 – 18 May 1988",
+    "",
+    "Radio operator",
+    "",
+    0
+  ],
+  [
+    "k7",
+    "k2",
+    "Merryn Tregarth",
+    "1 Sep 1913 – 23 Nov 2004",
+    "m. Colin Ashdown",
+    "",
+    "",
+    0
+  ],
+  [
+    "k8",
+    "k7",
+    "Hal Ashdown",
+    "1940",
+    "",
+    "",
+    "",
+    0
+  ],
+  [
+    "k3",
+    "k1",
+    "Keren Tregarth",
+    "26 Jan 1886 – 9 Mar 1971",
+    "m. Bertram Sweeting",
+    "Loveday’s cousin, who kept her letters",
+    "",
+    0
+  ],
+  [
+    "k4",
+    "k3",
+    "Noreen Sweeting",
+    "8 Apr 1912 – 30 Jun 1999",
+    "",
+    "Never married",
+    "",
+    0
+  ],
+  [
+    "k5",
+    "k3",
+    "Clement Sweeting",
+    "17 Dec 1915 – 12 Aug 2001",
+    "m. Ivy Tolmer",
+    "Beekeeper",
+    "",
+    0
+  ],
+  [
+    "k9",
+    "k5",
+    "Gwenda Sweeting",
+    "1944",
+    "",
+    "",
+    "",
+    0
+  ],
+  [
+    "k10",
+    "k0",
+    "Tamsin Tregarth",
+    "19 Mar 1861 – 5 Jan 1940",
+    "m. Matti Lahtinen",
+    "Went to Michigan in 1881",
+    "",
+    0
+  ],
+  [
+    "k11",
+    "k10",
+    "Eino Lahtinen",
+    "2 Jun 1885 – 27 Oct 1959",
+    "m. Sylvi Kangas",
+    "Moved to Butte, Montana",
+    "",
+    0
+  ],
+  [
+    "k14",
+    "k11",
+    "Aune Lahtinen",
+    "13 Feb 1912 – 1 Dec 1996",
+    "",
+    "Pilot",
+    "",
+    0
+  ],
+  [
+    "k12",
+    "k10",
+    "Wenna Lahtinen",
+    "30 Nov 1888 – 16 Apr 1974",
+    "m. Oskar Stromgren",
+    "",
+    "",
+    0
+  ],
+  [
+    "k13",
+    "k12",
+    "Vera Stromgren",
+    "21 May 1914 – 3 Sep 2001",
+    "",
+    "Ran the Calumet newspaper",
+    "",
+    0
+  ],
+  [
+    "k15",
+    "k0",
+    "Jenna Tregarth",
+    "1864 – 1865",
+    "",
+    "Died as a baby",
+    "",
+    0
+  ],
+  [
+    "k20",
+    "k0",
+    "William Tregarth",
+    "21 Jan 1867 – 14 Nov 1931",
+    "m. Clara Boone",
+    "Went to Halifax in 1884",
+    "",
+    1
+  ],
+  [
+    "k21",
+    "k20",
+    "Edmund Tregarth",
+    "17 Jul 1896 – 9 Dec 1964",
+    "m. Lilias Crane",
+    "Clockmaker",
+    "",
+    1
+  ],
+  [
+    "k22",
+    "k21",
+    "Rosalind Tregarth",
+    "30 Jun 1933 – 11 Oct 2015",
+    "m. Magnus Fenwick",
+    "",
+    "",
+    1
+  ],
+  [
+    "k23",
+    "k22",
+    "Callum Fenwick",
+    "1960",
+    "m. Ingrid Lindqvist",
+    "Added in pencil",
+    "",
+    1
+  ],
+  [
+    "k24",
+    "k21",
+    "Imogen Tregarth",
+    "2 Feb 1935 – 14 Aug 2020",
+    "m. Rupert Halloway",
+    "Botanist",
+    "",
+    0
+  ],
+  [
+    "k25",
+    "k20",
+    "Loveday Tregarth",
+    "3 Apr 1899 – 19 Jan 1983",
+    "m. Ambrose Fairweather",
+    "",
+    "",
+    0
+  ],
+  [
+    "k27",
+    "k25",
+    "Una Fairweather",
+    "7 Oct 1925 – 25 Dec 2010",
+    "",
+    "",
+    "",
+    0
+  ],
+  [
+    "k28",
+    "k25",
+    "Desmond Fairweather",
+    "12 Jan 1928 – 6 Jun 1996",
+    "m. Joy Pellerin",
+    "",
+    "",
+    0
+  ],
+  [
+    "k26",
+    "k20",
+    "Piran Tregarth",
+    "5 Mar 1903 – 30 Aug 1977",
+    "",
+    "Baker",
+    "",
+    0
+  ],
+  [
+    "k32",
+    "k0",
+    "Jacca Tregarth",
+    "15 Jun 1870 – 20 Apr 1902",
+    "",
+    "Went to the Transvaal in 1895",
+    "",
+    0
+  ],
+  [
+    "k31",
+    "k0",
+    "Jenifer Tregarth",
+    "9 Aug 1881 – 2 Dec 1962",
+    "",
+    "Never married. Drew this chart",
+    "",
+    0
+  ]
+]

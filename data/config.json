@@ -1,0 +1,35 @@
+{
+  "rootId": "juniper",
+  "confidence": {
+    "rec": [
+      "Official record",
+      "c-rec",
+      "Found in a civil or church register, a census, or another official record."
+    ],
+    "ok": [
+      "Confirmed",
+      "c-ok",
+      "Two or more independent sources agree, such as the quilt and a census."
+    ],
+    "doc": [
+      "Family record",
+      "c-doc",
+      "Remembered or written down by the family, and not yet checked against an outside record."
+    ],
+    "mid": [
+      "To confirm",
+      "c-mid",
+      "A likely match that still needs checking."
+    ],
+    "low": [
+      "Doubtful",
+      "c-low",
+      "Probably wrong as written. The note explains why."
+    ]
+  },
+  "sides": {
+    "f": "Fenwick",
+    "m": "Marchetti"
+  },
+  "pinnedIds": []
+}

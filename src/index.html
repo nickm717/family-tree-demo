@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>{{title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Alegreya+Sans:wght@400;500;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/tree.css">
+<link rel="stylesheet" href="/styles/chart.css">
+<link rel="stylesheet" href="/styles/parts.css">
+<link rel="stylesheet" href="/styles/map.css">
+<link rel="stylesheet" href="/styles/app.css">
+<link rel="stylesheet" href="/styles/profile.css">
+<link rel="stylesheet" href="/styles/fan.css">
+<link rel="stylesheet" href="/styles/artifacts.css">
+<link rel="stylesheet" href="/styles/timeline.css">
+<link rel="stylesheet" href="/styles/story.css">
+</head>
+<body>
+<p id="boot" role="status">Loading the family tree…</p>
+<header class="top" id="top">
+  <div class="site">
+    <h1><button type="button" class="site-btn" id="site-btn" aria-expanded="false" aria-controls="site-menu">{{site}}<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></h1>{{badge}}
+    <div class="site-menu" id="site-menu" hidden>
+      <div class="menu-tree" role="group" aria-label="Ways to see the tree">
+        <a href="#tree/fan/{{home}}" data-layout="fan">Fan</a>
+        <a href="#tree/chart" data-layout="chart">Family chart</a>
+      </div>
+      <a href="#tree/{{chartSlug}}/k0" data-page="{{chartSlug}}">{{chartTitle}}</a>
+      <a href="#notes" data-page="notes">Research notes</a>
+      <p>{{privacy}}</p>
+    </div>
+  </div>
+  <nav class="switch layouts" id="layouts" aria-label="Ways to see the tree">
+    <a href="#tree/fan/{{home}}" data-layout="fan">Fan</a>
+    <a href="#tree/chart" data-layout="chart">Family chart</a>
+  </nav>
+  <nav class="switch layouts" id="map-views" aria-label="Places" hidden>
+    <a href="#places" data-map="map">Map</a>
+    <a href="#places/list" data-map="list">List</a>
+  </nav>
+  <nav class="switch layouts" id="time-views" aria-label="How much to show" hidden>
+    <a href="#timeline" data-mode="highlights">Highlights</a>
+    <a href="#timeline/all" data-mode="all">Everything</a>
+  </nav>
+  <button type="button" class="ctl find-btn" id="find-btn" aria-label="Find someone" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m11 11 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Find someone</span><kbd id="find-key">⌘K</kbd></button>
+</header>
+<nav class="tabs" id="tabs" aria-label="Views">
+  <a href="#tree/fan/{{home}}" data-view="tree">Tree</a>
+  <a href="#artifacts" data-view="artifacts">Artifacts</a>
+  <a href="#timeline" data-view="timeline">Timeline</a>
+  <a href="#places" data-view="places">Places</a>
+  <a href="#stories" data-view="stories">Stories</a>
+</nav>
+<main id="main">
+    <section class="view view-full" id="v-fan" data-view="fan" aria-labelledby="h-fan">
+      <h2 class="sr" id="h-fan" tabindex="-1">{{fanTitle}}</h2>
+      <div class="fan-head" id="fan-head">
+        <div class="switch" id="fan-sides" role="group" aria-label="Side of the family">
+          <button type="button" data-side="f">Father’s side</button>
+          <button type="button" data-side="m">Mother’s side</button>
+        </div>
+        <div>
+          <p class="fan-title" id="fan-title"></p>
+          <p class="fan-sub" id="fan-sub"></p>
+          <a class="fan-home" id="fan-home" href="#tree/fan/{{home}}" hidden>&lsaquo; {{back}}</a>
+        </div>
+      </div>
+      <svg class="fan" id="fan" role="group" aria-label="Fan chart. Use the arrow keys to move between people and Enter to read about them."><g id="fan-move"></g></svg>
+      <p class="fan-none" id="fan-none" hidden>Parents not yet found</p>
+      <div class="zoom-bar" role="group" aria-label="Zoom">
+        <button type="button" class="ctl" id="fan-out" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="ctl" id="fan-in" aria-label="Zoom in">+</button>
+        <button type="button" class="ctl" id="fan-whole">Whole fan</button>
+      </div>
+    </section>
+    <section class="view view-full" id="v-chart" data-view="chart" aria-labelledby="h-chart" hidden>
+      <h2 class="sr" id="h-chart" tabindex="-1">Family chart</h2>
+      <div class="fc-wrap" id="fc-wrap" tabindex="0" aria-label="Family chart, scrollable">
+        <div class="fc-ruler" id="fc-ruler" aria-hidden="true"></div>
+        <div class="fc-canvas" id="fc-canvas"></div>
+      </div>
+      <div class="zoom-bar" role="group" aria-label="Zoom and options">
+        <button type="button" class="ctl" id="fc-zout" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="ctl" id="fc-zin" aria-label="Zoom in">+</button>
+        <button type="button" class="ctl" id="fc-fit" title="Fit open branches on screen">Fit</button>
+        <button type="button" class="ctl" id="fc-morebtn" aria-expanded="false" aria-controls="fc-menu">More</button>
+        <div class="pop" id="fc-menu" hidden>
+          <button type="button" class="mi" id="fc-jump">Center the selected person</button>
+          <button type="button" class="mi" id="fc-collapse">Collapse other branches</button>
+          <button type="button" class="mi" id="fc-expand">Expand all</button>
+          <button type="button" class="mi" id="fc-zreset">Actual size</button>
+          <hr>
+          <button type="button" class="mi" id="fc-compact" aria-pressed="false"><span class="ck" aria-hidden="true"></span>Compact</button>
+          <button type="button" class="mi" id="fc-nums" aria-pressed="false"><span class="ck" aria-hidden="true"></span>Show numbers</button>
+          <hr>
+          <details>
+            <summary>About this chart</summary>
+{{familyChartAbout}}
+            <p>Drag or scroll to move around. +n opens a branch. Ctrl or ⌘ and scroll zooms.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="v-descendants" data-view="{{chartSlug}}" aria-labelledby="h-descendants" hidden><div class="page page-narrow">
+      <div class="vhead">
+        <h2 id="h-descendants" tabindex="-1">{{chartTitle}}</h2>
+        <p>{{chartAbout}}</p>
+      </div>
+      <nav class="crumbs" id="kcrumbs" aria-label="Path from {{chartFounders}}"></nav>
+      <div class="card kfocus" id="kfocus"></div>
+      <h3 class="sub" id="kgrid-h"></h3>
+      <div class="card kgrid" id="kgrid"></div>
+      <p class="hint">{{chartNote}}</p>
+    </div></section>
+    <section class="view view-full" id="v-map" data-view="places" aria-labelledby="h-map" hidden>
+      <h2 class="sr" id="h-map" tabindex="-1">Family map</h2>
+      <div class="mp-stage" id="mp-stage" tabindex="0" aria-label="Map of family places. Use the timeline below, or space to play and the arrow keys to change the year.">
+        <canvas id="mp-base" aria-hidden="true"></canvas>
+        <canvas id="mp-ov" aria-hidden="true"></canvas>
+        <div class="mp-loading" id="mp-loading">Drawing the map…</div>
+      </div>
+      <div class="mp-year">
+        <div aria-live="polite"><b id="mp-yr">{{mapTo}}</b><span id="mp-yrsub">Everything recorded so far</span></div>
+      </div>
+      <div class="mp-edge" id="mp-edge" role="group" aria-label="Across the ocean"></div>
+      <div class="mp-story" id="mp-story" role="region" aria-label="Family story" hidden></div>
+      <div class="mp-dock">
+        <div class="mp-acts">
+          <button type="button" class="ctl go" id="mp-story-btn">Tell the story</button>
+          <div class="popwrap">
+            <button type="button" class="ctl" id="mp-layers" aria-expanded="false" aria-controls="mp-layers-pop">Show</button>
+            <div class="pop" id="mp-layers-pop" hidden>
+              <a class="mi" id="mp-aslist" href="#places/list">Birthplaces as a list</a>
+              <details>
+                <summary>Go to a region</summary>
+                <div role="group" aria-label="Go to a region" id="mp-regions"></div>
+              </details>
+              <div class="mp-fgroup" role="group" aria-label="Family lines" id="mp-branches"><span class="sub">Lines</span></div>
+              <div class="mp-fgroup" role="group" aria-label="Who to include" id="mp-groups"><span class="sub">Include</span></div>
+              <div class="mp-fgroup" role="group" aria-label="Journeys" id="mp-lines"><span class="sub">Draw</span></div>
+              <p id="mp-count"></p>
+              <details class="mp-key">
+                <summary>Reading the map</summary>
+                <p>{{mapAbout}}</p>
+                <dl>
+                  <dt><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="var(--b-ra)"/><path d="M13 13V2a11 11 0 0 1 11 11z" fill="var(--b-de)"/><text x="13" y="17" text-anchor="middle" font-size="12" font-weight="700">8</text></svg></dt><dd>How many people were born, lived or died there, coloured by branch as in the fan. Someone who moved is counted in each place. Press a state or country to see its towns.</dd>
+                  <dt><svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--b-ra)" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="13" cy="13" r="6" fill="var(--b-ra)"/></svg></dt><dd>Close in, a place recorded only as a state, province or country, so the circle sits at its middle.</dd>
+                  <dt><svg width="26" height="18" aria-hidden="true"><path d="M2 13 Q13 2 24 13" fill="none" stroke="var(--b-ra)" stroke-width="5" stroke-linecap="round"/></svg></dt><dd>Journeys: people moving during their lives, and children born away from where a parent was. Thicker for more people.</dd>
+                </dl>
+                <p>Places are as precise as the records: a town where we have one, otherwise the county, state or country. A move appears in the year it is first recorded, which can be long after it happened. Coastlines and borders are present-day.</p>
+              </details>
+            </div>
+          </div>
+          <button type="button" class="ctl" id="mp-zout" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="ctl" id="mp-zin" aria-label="Zoom in">+</button>
+        </div>
+        <div class="mp-time">
+          <button type="button" class="mp-play" id="mp-play" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path id="mp-play-ic" d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span class="lbl" id="mp-play-lbl">Play from {{firstYear}}</span></button>
+          <div class="mp-scrub">
+            <svg id="mp-hist" aria-hidden="true"></svg>
+            <label class="sr" for="mp-range">Year</label>
+            <input type="range" id="mp-range" min="{{mapFrom}}" max="{{mapTo}}" step="1" value="{{mapTo}}">
+          </div>
+          <div class="mp-speed" role="group" aria-label="Playback speed">
+            <button type="button" class="tb" data-speed="6" aria-pressed="false">½×</button>
+            <button type="button" class="tb" data-speed="12" aria-pressed="true">1×</button>
+            <button type="button" class="tb" data-speed="30" aria-pressed="false">2×</button>
+          </div>
+        </div>
+      </div>
+      <div class="mp-list" id="mp-list" hidden>
+        <div class="page page-narrow origins" id="origins">
+          <h2>Where her ancestors were born</h2>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="v-artifacts" data-view="artifacts" aria-labelledby="h-artifacts" hidden><div class="page">
+      <div class="vhead">
+        <h2 id="h-artifacts" tabindex="-1">Artifacts</h2>
+        <p id="art-sub"></p>
+      </div>
+      <ul class="art-wall" id="art-wall"></ul>
+      <nav class="switch view-bar" data-sides aria-label="Side of the family"></nav>
+    </div></section>
+    <section class="view" id="v-timeline" data-view="timeline" aria-labelledby="h-timeline" hidden><div class="page">
+      <div class="vhead">
+        <h2 id="h-timeline" tabindex="-1">Timeline</h2>
+        <p id="tl-sub"></p>
+      </div>
+      <ol class="tl" id="tl"></ol>
+      <div class="tl-rail" id="tl-rail" role="slider" tabindex="0" aria-label="Decade" aria-orientation="vertical"></div>
+      <nav class="switch view-bar" data-sides aria-label="Side of the family"></nav>
+    </div></section>
+    <section class="view view-full player" id="v-story" data-view="story" aria-labelledby="sp-title" hidden></section>
+
+    <section class="view" id="v-stories" data-view="stories" aria-labelledby="h-stories" hidden><div class="page">
+      <div class="stories" id="story-list">
+        <h2 id="h-stories" tabindex="-1">Stories from her family</h2>
+      </div>
+    </div></section>
+    <section class="view" id="v-research" data-view="notes" aria-labelledby="h-research" hidden><div class="page">
+      <div class="vhead">
+        <h2 id="h-research" tabindex="-1">Research notes</h2>
+        <p>What we've learned, how sure we are, what's still open, and every source used.</p>
+      </div>
+      <div class="cols">
+        <div class="prose card">
+          <h3>How sure we are</h3>
+          <p>Every person carries one label for how well their details are supported.</p>
+          <dl class="labels" id="labels"></dl>
+          <p>{{sureNote}}</p>
+        </div>
+        <div class="prose card">
+          <h3>What we've learned</h3>
+          <ul class="plain">
+{{learned}}
+          </ul>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="prose card">
+          <h3>Questions for the family</h3>
+          <ul class="plain">
+{{questions}}
+          </ul>
+        </div>
+        <div class="prose card">
+          <h3>Records to look for next</h3>
+          <ul class="plain">
+{{records}}
+          </ul>
+        </div>
+      </div>
+      <div class="prose card">
+        <h3>Sources</h3>
+        <ol class="src" id="srclist"></ol>
+      </div>
+      <p class="note-foot">{{foot}}</p>
+    </div></section>
+</main>
+
+<aside class="profile" id="profile" aria-labelledby="dw-name" inert>
+  <div class="pf-top" id="pf-top">
+    <button type="button" class="pf-handle" id="pf-handle" aria-expanded="false" aria-label="Show the whole profile"><i></i></button>
+    <button type="button" class="iconbtn" id="dw-back" hidden>&lsaquo; Back</button>
+    <button type="button" class="iconbtn pf-close" id="dw-close">Close</button>
+  </div>
+  <div class="pf-body" id="dw-body"></div>
+</aside>
+
+<dialog class="viewer" id="viewer" aria-labelledby="vw-title" tabindex="-1">
+  <div class="vw-stage" id="vw-stage"></div>
+  <div class="vw-text" id="vw-text"></div>
+  <nav class="vw-nav" aria-label="Artifacts">
+    <button type="button" class="vw-btn" id="vw-prev" aria-label="Previous artifact">&lsaquo;</button>
+    <p id="vw-count" role="status"></p>
+    <button type="button" class="vw-btn" id="vw-next" aria-label="Next artifact">&rsaquo;</button>
+  </nav>
+  <button type="button" class="vw-btn vw-close" id="vw-close">Close</button>
+</dialog>
+
+<dialog class="find" id="find" aria-label="Find someone">
+  <input id="q" type="search" placeholder="A name, nickname or birth surname" autocomplete="off" spellcheck="false" role="combobox" aria-label="Find someone" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+  <button type="button" class="iconbtn" id="find-close">Close</button>
+  <ul id="q-list" role="listbox" aria-label="Matches"></ul>
+  <p class="find-msg" id="q-msg" role="status"></p>
+</dialog>
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

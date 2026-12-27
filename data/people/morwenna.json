@@ -1,0 +1,30 @@
+{
+  "id": "morwenna",
+  "name": "Morwenna (Nance) Tregarth",
+  "b": "1838",
+  "bp": "Redruth, Cornwall, England",
+  "d": "8 Feb 1914",
+  "dp": "Halifax, Nova Scotia",
+  "f": "",
+  "m": "",
+  "conf": "ok",
+  "short": "",
+  "notes": [
+    "Sailed to Halifax in 1903, aged 65 and newly widowed, to live with her son William.",
+    "Her gravestone says she was born in 1842. Her baptism in 1838 and the 1841 census, which has her aged 3, both say otherwise."
+  ],
+  "src": [
+    "redruth-bap",
+    "redruth-cen",
+    "cen11",
+    "morwenna-stone"
+  ],
+  "open": [
+    "Did Morwenna travel alone in 1903? A passenger list would say."
+  ],
+  "chart": "",
+  "aka": "",
+  "rel": "",
+  "spouse": [],
+  "region": "England"
+}

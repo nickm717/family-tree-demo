@@ -1,0 +1,30 @@
+{
+  "id": "william",
+  "name": "William Tregarth",
+  "b": "21 Jan 1867",
+  "bp": "Redruth, Cornwall, England",
+  "d": "14 Nov 1931",
+  "dp": "Halifax, Nova Scotia",
+  "f": "jory",
+  "m": "morwenna",
+  "conf": "rec",
+  "short": "",
+  "notes": [
+    "Left Redruth in 1884, aged 17. He told his daughter he meant to go to Michigan and ran out of money in Halifax.",
+    "Worked as a carpenter in the dockyard for 41 years."
+  ],
+  "src": [
+    "redruth-bap",
+    "ns-civil",
+    "cen11",
+    "loveday-letters"
+  ],
+  "open": [
+    "Which ship did William sail on in 1884? He is not on the Halifax passenger lists we have searched so far."
+  ],
+  "chart": "k20",
+  "aka": "",
+  "rel": "",
+  "spouse": [],
+  "region": "England"
+}

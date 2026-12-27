@@ -1,0 +1,41 @@
+// What the map says about this family: its lines, the regions to jump to and the chapters of the story.
+// `coast`, `atl` and `europe` are used by the map itself, so keep them. `chapters` are walked in order of `y`.
+export const MAP = {
+  from: 1795, to: 2026,
+  within: {},
+  lines: {
+    mo: { lab: 'Fenwick & Tregarth', side: 'Theo’s father’s side' },
+    ro: { lab: 'Lindqvist & Solheim', side: 'Theo’s mother’s side' },
+    de: { lab: 'Marchetti & Bellandi', side: 'Isla’s father’s side' },
+    ra: { lab: 'Kallistakis & Vounakis', side: 'Isla’s mother’s side' },
+    near: { lab: 'Juniper and her parents' },
+    step: { lab: 'Whitlock', side: 'Step-family' },
+  },
+  regions: [
+    ['world', 'World', [[-125, -45], [150, 70]]],
+    ['atl', 'North Atlantic', [[-82, 30], [28, 66]]],
+    ['coast', 'East Coast', [[-73.5, 41], [-60.5, 47]]],
+    ['lakes', 'Michigan', [[-91, 44.5], [-84, 48.5]]],
+    ['cornwall', 'Cornwall', [[-6.2, 49.8], [-3.6, 51.1]]],
+    ['europe', 'Europe', [[-9, 34], [27, 69]]],
+    ['italy', 'Tuscany', [[9, 42.5], [12.5, 45]]],
+    ['crete', 'Crete', [[22.8, 34.6], [26.8, 36.2]]],
+  ],
+  chapters: [
+    { y: 1857, from: 1800, view: 'cornwall', refs: ['p:petrok', 'p:jory', 'p:morwenna'], k: '1801–1857 · Cornwall', h: 'Tin country',
+      t: '{p:petrok} was a fisherman at St Agnes. His son {p:jory} went inland to the tin mines, and married {p:morwenna} at Redruth in 1857.' },
+    { y: 1902, from: 1857, view: 'world', refs: ['k:k1', 'k:k10', 'p:william', 'k:k32'], k: '1879–1902 · Cornwall to everywhere', h: 'Four children, three continents',
+      t: '{k:k1} went to the copper mines of South Australia, {k:k10} to Michigan and {k:k32} to the Transvaal. {p:william} set out for Michigan too, and got as far as Halifax.' },
+    { y: 1911, from: 1885, view: 'coast', refs: ['p:tobias', 'p:wilfred', 'p:william', 'p:morwenna', 'p:edmund'], k: '1888–1911 · Nova Scotia', h: 'Two families find the same coast',
+      t: '{p:tobias} came from Whitby to the coal pits at Springhill in 1888. In Halifax, {p:william} had a full house by 1911, his mother {p:morwenna} included. It would be another forty years before the two families met.' },
+    { y: 1921, from: 1890, view: 'atl', refs: ['p:vittorio', 'p:assunta', 'p:primo'], k: '1912–1921 · Tuscany to Boston', h: 'Bread and plaster',
+      t: '{p:vittorio} landed in Boston in 1912 with a baker’s trade and eleven dollars. {p:assunta} waited eight years to join him. {p:primo}, who made plaster figures, came from Barga in 1921.' },
+    { y: 1927, from: 1895, view: 'atl', refs: ['p:olav', 'p:berit', 'p:karl'], k: '1895–1927 · The northern seas', h: 'From Lofoten to Lunenburg',
+      t: '{p:olav} was born in the Lofoten islands and lost his father to the winter fishing. He sailed from Bergen in 1926; {p:berit} followed a year later. In Lunenburg their neighbours included {p:karl}, a Swede who had walked off his ship.' },
+    { y: 1956, from: 1890, view: 'atl', refs: ['p:manolis', 'p:chrysoula', 'p:despina'], k: '1913–1956 · Crete to Lowell', h: 'Six months that lasted a lifetime',
+      t: '{p:manolis} left Sfakia for the Lowell mills in 1913, and {p:chrysoula} married him there in 1925. {p:despina} came from Chania in 1956 to visit an aunt for six months, and never went back.' },
+    { y: 2026, from: 1957, view: 'coast', refs: ['p:callum', 'p:ingrid', 'p:renzo', 'p:eleni', 'p:theo', 'p:isla', 'p:juniper'], k: '1958–2024 · Juniper', h: 'All of them, on one ferry',
+      t: '{p:theo} grew up in Halifax and {p:isla} in Boston. Both moved to Portland, Maine, for work, and met on the ferry. {p:juniper} was born there in 2024.' },
+  ],
+  extraViews: {},
+};

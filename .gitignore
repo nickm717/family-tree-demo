@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+public/data.json
+public/mapdata.json
+public/artifacts
+.env*
+.DS_Store

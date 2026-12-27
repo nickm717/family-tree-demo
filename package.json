@@ -1,0 +1,22 @@
+{
+  "name": "family-tree-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#family/*": "./src/family/*"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build:data": "node scripts/build-data.mjs",
+    "new-person": "node scripts/new-person.mjs",
+    "dev": "npm run build:data && vite",
+    "build": "npm run validate && npm run build:data && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "^8.3.4",
+    "vitest": "^5.0.4"
+  }
+}

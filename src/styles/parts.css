@@ -1,0 +1,56 @@
+/* The shared parts. Every page is built from these. */
+:root {
+  --r-s: 12px; --r-m: 16px; --r-l: 22px;
+  --float: 0 1px 2px oklch(0.35 0.04 60 / 0.10), 0 6px 20px oklch(0.35 0.04 60 / 0.10);
+  --lift: 0 2px 4px oklch(0.35 0.04 60 / 0.08), 0 18px 50px oklch(0.3 0.03 60 / 0.2);
+}
+
+/* Buttons that float */
+.ctl { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 44px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: var(--card); box-shadow: var(--float); color: var(--ink); font: 500 1rem/1 var(--f-ui); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.ctl:hover { background: var(--hover); }
+.ctl:disabled { color: var(--muted); opacity: 0.55; cursor: default; }
+
+/* One of several */
+.switch, .tabs { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card); box-shadow: var(--float); }
+.switch > *, .tabs > * { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 17px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: 500 1rem/1 var(--f-ui); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 200ms, color 200ms; }
+.switch > :hover, .tabs > :hover { background: var(--hover); }
+.switch > [aria-current], .switch > [aria-pressed="true"], .tabs > [aria-current] { background: var(--moss-soft); color: var(--moss); font-weight: 700; }
+
+.ctl.go { background: var(--moss); color: var(--card); }
+.ctl.go:hover { background: oklch(0.42 0.07 140); }
+.zoom-bar { position: absolute; z-index: 10; right: var(--edge); bottom: calc(16px + var(--safe-b)); display: flex; gap: 6px; }
+.ctl[aria-label^="Zoom"] { padding: 0; font-size: 1.35rem; }
+
+/* A surface that content sits on */
+.card { display: grid; gap: 12px; align-content: start; padding: 24px; border-radius: var(--r-l); background: var(--card); box-shadow: var(--float); }
+/* Small heading inside a surface */
+.sub { margin: 0; color: var(--muted); font: 700 1.05rem/1.2 var(--f-ui); }
+.meta { display: block; color: var(--muted); font: 400 1rem/1.35 var(--f-ui); }
+
+/* Small buttons that sit on a surface */
+.tb { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink); font: 500 1rem/1.2 var(--f-ui); white-space: nowrap; cursor: pointer; }
+.tb:hover { background: var(--hover); }
+.tb:disabled { color: var(--muted); opacity: 0.55; cursor: default; }
+.tb[aria-pressed="true"] { background: var(--moss-soft); border-color: transparent; color: var(--moss); font-weight: 700; }
+.tb.strong { border-color: transparent; background: var(--moss); color: var(--card); }
+
+/* A small panel opened by a button; it opens upwards */
+.popwrap { position: relative; }
+.pop { position: absolute; z-index: 20; right: 0; bottom: calc(100% + 8px); width: min(340px, calc(100vw - 20px)); max-height: min(70dvh, calc(100dvh - 190px)); overflow-y: auto; overscroll-behavior: contain; padding: 8px; border-radius: var(--r-l); background: var(--card); box-shadow: var(--lift); }
+.pop hr { margin: 6px 12px; border: 0; border-top: 1px solid var(--rule); }
+.pop p { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.mi { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-s); background: none; color: var(--ink); font: 500 1.05rem/1.2 var(--f-ui); text-align: left; cursor: pointer; }
+.mi:hover { background: var(--moss-soft); color: var(--moss); }
+.mi .ck { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--line); border-radius: 6px; display: inline-grid; place-items: center; }
+.mi[aria-pressed="true"] .ck { background: var(--moss); border-color: var(--moss); }
+.mi[aria-pressed="true"] .ck::after { content: ""; width: 5px; height: 9px; border: solid var(--card); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.pop details { padding: 0 12px; }
+.pop details[open] { padding-bottom: 10px; }
+.pop details > * + * { margin-top: 10px; }
+.pop summary { display: flex; align-items: center; min-height: 44px; color: var(--moss); font: 500 1.05rem/1.2 var(--f-ui); cursor: pointer; }
+
+@media (max-width: 760px) {
+  .card { padding: 20px 18px; }
+  .pop { max-height: calc(100dvh - 330px - var(--safe-t) - var(--safe-b)); }
+  .zoom-bar { bottom: calc(72px + var(--safe-b)); }
+}

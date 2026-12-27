@@ -1,0 +1,90 @@
+{
+  "k1": {
+    "bp": "Redruth, Cornwall, England",
+    "dp": "Moonta, South Australia, Australia",
+    "conf": "doc",
+    "note": "Baptised at Redruth. The Moonta mine’s wages book has him from 1879."
+  },
+  "k2": {
+    "bp": "Moonta, South Australia, Australia",
+    "dp": "Moonta, South Australia, Australia",
+    "conf": "doc"
+  },
+  "k6": {
+    "bp": "Moonta, South Australia, Australia",
+    "dp": "Moonta, South Australia, Australia",
+    "conf": "doc"
+  },
+  "k7": {
+    "bp": "Moonta, South Australia, Australia",
+    "dp": "Moonta, South Australia, Australia",
+    "conf": "doc"
+  },
+  "k3": {
+    "bp": "Moonta, South Australia, Australia",
+    "dp": "Moonta, South Australia, Australia",
+    "conf": "doc"
+  },
+  "k4": {
+    "bp": "Moonta, South Australia, Australia",
+    "dp": "Moonta, South Australia, Australia",
+    "conf": "doc"
+  },
+  "k5": {
+    "bp": "Moonta, South Australia, Australia",
+    "dp": "Moonta, South Australia, Australia",
+    "conf": "doc"
+  },
+  "k10": {
+    "bp": "Redruth, Cornwall, England",
+    "dp": "Calumet, Michigan",
+    "conf": "doc",
+    "note": "Baptised at Redruth. The 1900 census of Calumet has her as a boarding-house keeper."
+  },
+  "k11": {
+    "bp": "Calumet, Michigan",
+    "dp": "Butte, Montana",
+    "conf": "doc"
+  },
+  "k14": {
+    "bp": "Butte, Montana",
+    "dp": "Butte, Montana",
+    "conf": "doc"
+  },
+  "k12": {
+    "bp": "Calumet, Michigan",
+    "dp": "Calumet, Michigan",
+    "conf": "doc"
+  },
+  "k13": {
+    "bp": "Calumet, Michigan",
+    "dp": "Calumet, Michigan",
+    "conf": "doc"
+  },
+  "k15": {
+    "bp": "Redruth, Cornwall, England",
+    "dp": "Redruth, Cornwall, England",
+    "conf": "doc"
+  },
+  "k24": {
+    "bp": "Halifax, Nova Scotia",
+    "dp": "Halifax, Nova Scotia",
+    "conf": "doc"
+  },
+  "k27": {
+    "bp": "Halifax, Nova Scotia",
+    "dp": "Halifax, Nova Scotia",
+    "conf": "doc"
+  },
+  "k28": {
+    "bp": "Halifax, Nova Scotia",
+    "dp": "Halifax, Nova Scotia",
+    "conf": "doc"
+  },
+  "k32": {
+    "bp": "Redruth, Cornwall, England",
+    "dp": "Johannesburg, South Africa",
+    "conf": "mid",
+    "note": "Baptised at Redruth. A burial at Johannesburg in 1902 is probably his, though the clerk wrote Jack."
+  }
+}

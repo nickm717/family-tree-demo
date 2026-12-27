@@ -1,0 +1,96 @@
+/* The profile: a panel beside the fan on a laptop, a sheet on a phone. */
+.profile { position: fixed; z-index: 70; top: 12px; right: 12px; bottom: 12px; width: 390px; display: grid; grid-template-rows: auto minmax(0, 1fr); border-radius: var(--r-l); background: var(--card); box-shadow: 0 2px 4px oklch(0.35 0.04 60 / 0.08), 0 18px 50px oklch(0.3 0.03 60 / 0.2); overflow: hidden; transition: transform 450ms var(--ease), visibility 0s; }
+.profile:not([data-stop]), .profile[data-stop="closed"] { transform: translateX(calc(100% + 24px)); visibility: hidden; transition: transform 450ms var(--ease), visibility 0s 450ms; }
+.pf-top { display: flex; align-items: center; padding: 8px 8px 0; min-height: 52px; }
+.pf-close { margin-left: auto; }
+.pf-handle { display: none; }
+.pf-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 32px; display: grid; gap: 20px; align-content: start; }
+.pf-head { display: flex; align-items: center; gap: 15px; }
+.pf-mark { flex: none; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; font: 400 1.5rem/1 var(--f-title); letter-spacing: 0.03em; }
+.dw-name { font-size: 1.75rem; line-height: 1.12; overflow-wrap: anywhere; }
+.dw-name:focus { outline: none; }
+.dw-rel { margin-top: 3px; color: var(--muted); font: 400 1.05rem/1.3 var(--f-ui); }
+.dw-aka { font-style: italic; color: var(--muted); }
+.dw-sec { display: grid; gap: 10px; }
+.dw-sec h3 { font: 700 1.05rem/1.2 var(--f-ui); color: var(--muted); }
+.dw-fam { display: grid; gap: 12px; }
+.dw-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { min-height: 44px; font-family: var(--f-ui); }
+.profile .pill { padding: 5px 15px; line-height: 1.2; text-align: left; }
+.profile .row > .lab { min-width: 100%; margin-bottom: -2px; font: 400 1rem/1.2 var(--f-ui); font-variant: normal; letter-spacing: 0; }
+dl.facts { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; }
+
+/* Folded closed: confidence, open questions and sources */
+.dw-fold { display: block; border-top: 1px solid var(--rule); margin-bottom: -20px; }
+.dw-fold:last-child { border-bottom: 1px solid var(--rule); margin-bottom: 0; }
+.dw-fold > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; cursor: pointer; list-style: none; }
+.dw-fold > summary::-webkit-details-marker { display: none; }
+.dw-fold > summary::after { content: ""; order: 9; flex: none; width: 8px; height: 8px; margin: 0 6px 0 auto; border: solid var(--muted); border-width: 0 1.7px 1.7px 0; transform: translateY(-2px) rotate(45deg); transition: transform 200ms var(--ease); }
+.dw-fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.dw-fold[open] { padding-bottom: 18px; }
+.dw-fold > * + * { margin-top: 8px; }
+.dw-fold ol { margin-bottom: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.dw-fold ol, .dw-fold p, .dw-fold ul { font-size: 1rem; }
+.conf .pct { font: 700 1.1rem/1 var(--f-ui); }
+.conf .meter { flex: 1; max-width: 130px; height: 7px; border-radius: 4px; background: var(--rule); overflow: hidden; }
+.conf .meter span { display: block; height: 100%; border-radius: 4px; background: var(--moss); }
+.conf .tag { display: inline-block; padding: 1px 7px; border: 1px solid var(--rule); border-radius: 999px; font: 400 0.86rem/1.3 var(--f-ui); white-space: nowrap; }
+.dw-fold a, .prose li { overflow-wrap: anywhere; }
+.list-people { display: grid; }
+.list-people > div { padding: 9px 0; border-top: 1px solid var(--rule); }
+.list-people .lnk { text-align: left; }
+
+@media (max-width: 760px) {
+  .profile { top: auto; right: 0; bottom: 0; left: 0; width: auto; height: 92vh; height: 92dvh; border-radius: 22px 22px 0 0; }
+  .profile:not([data-stop]), .profile[data-stop="closed"] { transform: translateY(102%); }
+  .profile[data-stop="peek"] { transform: translateY(52vh); transform: translateY(52dvh); touch-action: none; }
+  .profile[data-stop="peek"] .pf-body { overflow: hidden; }
+  .profile.dragging { transition: none; }
+  .pf-top { position: relative; padding-top: 14px; min-height: 58px; touch-action: none; }
+  .pf-handle { display: block; position: absolute; z-index: 1; top: 0; left: 50%; width: 120px; height: 44px; margin-left: -60px; padding: 0; border: 0; background: none; cursor: grab; }
+  .pf-handle i { position: absolute; top: 9px; left: 50%; width: 42px; height: 5px; margin-left: -21px; border-radius: 3px; background: var(--line); }
+  .pf-body { padding: 2px 20px calc(32px + var(--safe-b)); gap: 18px; }
+}
+
+.events { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.events li { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.events .y { color: var(--muted); font: 400 1rem/1.3 var(--f-ui); font-variant-numeric: lining-nums tabular-nums; }
+.events .lnk { text-align: left; }
+
+/* On a laptop the floating controls move over, so search and zoom stay in reach beside an open profile */
+.top, .zoom-bar, .mp-dock { transition: right 450ms var(--ease); }
+@media (min-width: 761px) {
+  body:has(.profile:is([data-stop="peek"], [data-stop="full"])) {
+    & .top, & .zoom-bar, & .mp-dock { right: calc(402px + var(--edge)); }
+    & .view:not(.view-full) { padding-right: 426px; }
+    & .fc-wrap { padding-right: 402px; }
+  }
+}
+@media (min-width: 761px) and (max-width: 1240px) {
+  body:has(.profile:is([data-stop="peek"], [data-stop="full"])) {
+    & .find-btn { padding: 0; }
+    & :is(.mp-play .lbl, .mp-speed) { display: none; }
+    & .find-btn :is(span, kbd) { display: none; }
+  }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  body:has(.profile:is([data-stop="peek"], [data-stop="full"])) {
+    & .top { grid-template-columns: 1fr auto; gap: 6px; }
+    & .find-btn { grid-column: 2; grid-row: 1; }
+    & .layouts { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+    & .zoom-bar { bottom: calc(76px + var(--safe-b)); }
+    & .mp-dock { left: var(--edge); bottom: calc(76px + var(--safe-b)); }
+    & .mp-story { display: none; }
+  }
+}
+
+/* The tabs need the bottom left corner to themselves: where there is no room beside them, the other controls sit above */
+@media (min-width: 761px) and (max-width: 1000px) { #v-map:not(.telling) .mp-dock { left: var(--edge); bottom: calc(76px + var(--safe-b)); } }
+@media (min-width: 761px) and (max-width: 1300px) {
+  body:has(.profile:is([data-stop="peek"], [data-stop="full"])) #v-map:not(.telling) .mp-dock { left: var(--edge); bottom: calc(76px + var(--safe-b)); }
+}
+@media (min-width: 761px) and (max-width: 1140px) {
+  body:has(.profile:is([data-stop="peek"], [data-stop="full"])) .zoom-bar { bottom: calc(76px + var(--safe-b)); }
+}

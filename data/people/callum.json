@@ -1,0 +1,27 @@
+{
+  "id": "callum",
+  "name": "Callum Fenwick",
+  "b": "8 Mar 1960",
+  "bp": "Halifax, Nova Scotia",
+  "d": "",
+  "dp": "",
+  "f": "magnus",
+  "m": "rosalind",
+  "conf": "ok",
+  "short": "Callum",
+  "notes": [
+    "A retired harbour pilot. He found the Tregarth chart folded inside a tide table."
+  ],
+  "src": [
+    "quilt",
+    "answers",
+    "tregarth-chart"
+  ],
+  "open": [],
+  "chart": "k23",
+  "aka": "",
+  "rel": "",
+  "spouse": [],
+  "region": "Nova Scotia",
+  "known": "Juniper’s grandfather"
+}

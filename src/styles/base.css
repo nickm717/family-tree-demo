@@ -1,0 +1,47 @@
+/* Host page resets */
+body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+
+/* Colours, lettering and basics. The app frame is in app.css. */
+:root {
+  color-scheme: light;
+  --desk: oklch(0.915 0.025 80);
+  --sheet: oklch(0.975 0.014 85);
+  --card: oklch(0.99 0.008 85);
+  --ink: oklch(0.31 0.03 55);
+  --muted: oklch(0.47 0.035 60);
+  --line: oklch(0.72 0.05 75);
+  --rule: oklch(0.86 0.03 80);
+  --hover: oklch(0.955 0.025 82);
+  --moss: oklch(0.47 0.07 140);   --moss-soft: oklch(0.935 0.025 135);
+  --rose: oklch(0.46 0.09 10);    --rose-soft: oklch(0.94 0.022 15);
+  --c-rec: oklch(0.42 0.06 220);  --c-rec-bg: oklch(0.93 0.02 220);
+  --c-ok: oklch(0.43 0.07 140);   --c-ok-bg: oklch(0.925 0.03 135);
+  --c-doc: oklch(0.44 0.05 60);   --c-doc-bg: oklch(0.92 0.03 75);
+  --c-mid: oklch(0.45 0.08 75);   --c-mid-bg: oklch(0.93 0.05 85);
+  --c-low: oklch(0.45 0.11 30);   --c-low-bg: oklch(0.92 0.03 30);
+  --f-title: "Sorts Mill Goudy", "Goudy Old Style", Garamond, Georgia, serif;
+  --f-ui: "Alegreya Sans", "Gill Sans", Optima, Candara, sans-serif;
+  --f-body: "Crimson Pro", Georgia, "Times New Roman", serif;
+  --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--sheet); color: var(--ink); font-family: var(--f-body); font-size: 18px; line-height: 1.55; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-family: var(--f-title); font-weight: 400; font-size: clamp(2.3rem, 6.5vw, 4rem); line-height: 1.04; }
+h2 { font-family: var(--f-title); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.25rem); line-height: 1.1; }
+h3 { font-family: var(--f-title); font-weight: 400; font-size: 1.4rem; line-height: 1.2; }
+p { margin: 0; }
+a { color: var(--moss); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Views */
+.vhead { display: grid; gap: 8px; max-width: 70ch; }
+.vhead p { color: var(--muted); font-size: 1.08rem; }
+.vhead h2:focus { outline: none; }
+
+#boot { max-width: 40rem; margin: 3rem auto; text-align: center; color: var(--muted); font-style: italic; }

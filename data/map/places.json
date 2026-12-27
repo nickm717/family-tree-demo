@@ -1,0 +1,140 @@
+{
+  "portland-me": [
+    "Portland, Maine",
+    43.66,
+    -70.26,
+    "t"
+  ],
+  "halifax-ns": [
+    "Halifax, Nova Scotia",
+    44.65,
+    -63.58,
+    "t"
+  ],
+  "springhill-ns": [
+    "Springhill, Nova Scotia",
+    45.65,
+    -64.06,
+    "t"
+  ],
+  "lunenburg-ns": [
+    "Lunenburg, Nova Scotia",
+    44.38,
+    -64.31,
+    "t"
+  ],
+  "redruth": [
+    "Redruth, Cornwall, England",
+    50.233,
+    -5.227,
+    "t"
+  ],
+  "st-agnes": [
+    "St Agnes, Cornwall, England",
+    50.312,
+    -5.204,
+    "t"
+  ],
+  "whitby": [
+    "Whitby, Yorkshire, England",
+    54.486,
+    -0.613,
+    "t"
+  ],
+  "liverpool": [
+    "Liverpool, England",
+    53.408,
+    -2.99,
+    "t"
+  ],
+  "moonta": [
+    "Moonta, South Australia, Australia",
+    -34.068,
+    137.59,
+    "t"
+  ],
+  "calumet": [
+    "Calumet, Michigan",
+    47.247,
+    -88.454,
+    "t"
+  ],
+  "butte": [
+    "Butte, Montana",
+    46.004,
+    -112.535,
+    "t"
+  ],
+  "johannesburg": [
+    "Johannesburg, South Africa",
+    -26.204,
+    28.047,
+    "t"
+  ],
+  "boston-ma": [
+    "Boston, Massachusetts",
+    42.36,
+    -71.06,
+    "t"
+  ],
+  "gloucester-ma": [
+    "Gloucester, Massachusetts",
+    42.616,
+    -70.662,
+    "t"
+  ],
+  "lowell-ma": [
+    "Lowell, Massachusetts",
+    42.633,
+    -71.316,
+    "t"
+  ],
+  "bergen": [
+    "Bergen, Norway",
+    60.393,
+    5.324,
+    "t"
+  ],
+  "svolvaer": [
+    "Svolvær, Norway",
+    68.234,
+    14.568,
+    "t"
+  ],
+  "norway": [
+    "Norway",
+    61.5,
+    9,
+    "n"
+  ],
+  "gothenburg": [
+    "Gothenburg, Sweden",
+    57.709,
+    11.975,
+    "t"
+  ],
+  "lucca": [
+    "Lucca, Italy",
+    43.843,
+    10.505,
+    "t"
+  ],
+  "barga": [
+    "Barga, Italy",
+    44.075,
+    10.481,
+    "t"
+  ],
+  "chania": [
+    "Chania, Greece",
+    35.514,
+    24.018,
+    "t"
+  ],
+  "sfakia": [
+    "Sfakia, Greece",
+    35.22,
+    24.14,
+    "c"
+  ]
+}
