@@ -103,7 +103,7 @@ Each story is an object in `src/family/`, listed in `told.js`. The demo’s `tre
 
 - `id` is part of the link: `#stories/<id>/<scene>`. `year` is when the account begins, which places it on the timeline.
 - `refs` are the people it is about, and `follow` the links at its end, as `[address, words]`.
-- `art` is a drawing from `src/js/story-art.js`. For a painted cover, give `cover` and `layers` as well.
+- `art` is a drawing from `src/js/story-art.js`. For a painted cover, give `cover` and `layers` (`[back, front]`) as well, made by `art/render/cover.py`. The two layers part as the page scrolls. Leaning a phone looks across the covers and the live paintings (`src/js/tilt.js`); an iPhone asks permission when a story is opened.
 - `scenes`: the first is a `cover` and the last an `end`. In between, `kind` is one of:
   - `map`: `view` is a box, `stops` are places from `places.json`, and `routes` join them in order.
   - `record`: what a document says, in `rows`; `mark` is the row to highlight, counted from 0.

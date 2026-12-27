@@ -20,10 +20,12 @@ const button = (cls, text, onClick) => { const b = el('button', cls, text); b.ty
 const link = (cls, text, to) => { const a = el('a', cls, text); a.href = to; return a; };
 
 const stage = el('div', 'sp-stage'), mapBox = el('div', 'sp-map'), artBox = el('div', 'sp-art'), liveBox = el('div', 'sp-live'), scene = el('div', 'sp-scene');
-const bar = el('div', 'sp-top'), steps = el('nav', 'sp-steps'), close = link('ctl', 'Close', href({ view: 'stories' })), name = el('p', 'sp-name');
+const bar = el('div', 'sp-top'), steps = el('nav', 'sp-steps'), close = link('sp-close', null, href({ view: 'stories' })), name = el('p', 'sp-name');
 const nav = el('div', 'sp-nav'), count = el('p', 'sp-count'), say = el('p', 'sr');
 const back = button('ctl', '‹ Back', () => step(-1)), next = button('ctl go', 'Next ›', () => step(1));
-steps.setAttribute('aria-label', 'Scenes'); say.setAttribute('role', 'status');
+steps.setAttribute('aria-label', 'Scenes'); close.setAttribute('aria-label', 'Close the story');
+close.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+ say.setAttribute('role', 'status');
 bar.append(steps, name, close); nav.append(back, count, next); stage.append(mapBox, artBox, liveBox);
 box.append(stage, bar, scene, nav, say);
 const map = storyMap(mapBox);
@@ -209,14 +211,17 @@ function lightHouse(house, x) {
     info.style.transform = narrow() ? `translate(10px, ${H - h - 40}px)` : `translate(${Math.max(12, left)}px, ${Math.max(96, Math.min(H - h - 24, p.y - h / 2))}px)`;
   };
   x.press = (at) => { const w = house.find((h) => h.at === at); if (w) show(w); else x.light(at); }; // a neighbour’s window only lights
-  x.each = (all) => all.forEach((p) => {
+  x.each = (all) => { const taken = []; all.forEach((p) => {
     const t = tags.find((b) => b.dataset.at === p.name);
     if (!t) return;
     if (p.lit > 0.6) shown[p.name] ??= performance.now();
     t.classList.toggle('on', shown[p.name] != null && performance.now() - shown[p.name] < 5000 && !open);
-    t.style.transform = `translate(${p.x}px, ${p.y + p.h / 2}px) translate(-50%, -40%)`;
+    // A name that would cover another one moves down below it
+    const y = p.y + p.h / 2, half = t.offsetWidth / 2, low = t.classList.contains('on') && taken.some((k) => Math.abs(k.x - p.x) < k.half + half + 4 && Math.abs(k.y - y) < t.offsetHeight);
+    if (t.classList.contains('on')) taken.push({ x: p.x, y: low ? y + t.offsetHeight + 4 : y, half });
+    t.style.transform = `translate(${p.x}px, ${low ? y + t.offsetHeight + 4 : y}px) translate(-50%, -40%)`;
     if (open?.at === p.name && !placed) { place(p); placed = true; } // it stays put while the picture moves
-  });
+  }); };
   names.append(...tags, info); liveBox.append(names);
 }
 
@@ -287,6 +292,7 @@ function draw(from) {
   scene.scrollTop = 0;
   scene.style.setProperty('--from', (from == null ? 0 : at >= from ? 1 : -1) * 36 + 'px');
 
+  name.hidden = s.kind === 'cover'; // the card says it there
   [...steps.children].forEach((a, i) => { a.classList.toggle('done', i < at); if (i === at) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
   back.disabled = at === 0;
   next.textContent = at === 0 ? 'Begin ›' : last ? 'All stories' : 'Next ›';

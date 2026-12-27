@@ -1,16 +1,18 @@
 /* Stories told scene by scene: the covers on the Stories page, then the player, which has the window to itself. */
 .story-art { display: block; overflow: hidden; }
 .story-art svg, .sp-layer > svg, .sp-today > svg, .sp-next :is(svg, img) { display: block; width: 100%; height: 100%; }
+.sp-next img { object-fit: cover; object-position: 62% 50%; }
 .story.card { overflow: hidden; }
 .story.card > .story-art { height: 170px; margin: -28px -28px 6px; }
 .cover { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border-radius: var(--r-l); overflow: hidden; background: var(--card); box-shadow: var(--float); color: var(--ink); text-decoration: none; scroll-margin-top: calc(92px + var(--safe-t)); }
 .cover .story-art { min-height: 400px; position: relative; }
 .cover .story-art :is(svg, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; transition: transform 900ms var(--ease); }
-.cover .deep { position: absolute; inset: -8% -2%; opacity: 0; transition: opacity 500ms var(--ease), scale 900ms var(--ease); }
+/* As wide as the whole picture, resting a little right of its middle */
+.cover .deep { position: absolute; top: -8%; height: 116%; aspect-ratio: 1.6; min-width: 104%; left: 62%; translate: -62% 0; opacity: 0; transition: opacity 500ms var(--ease), scale 900ms var(--ease); }
 .cover .deep.ready { opacity: 1; }
 .cover .deep img { transition: none; will-change: translate; }
 @media (prefers-reduced-motion: no-preference) { .cover .deep.ready img:nth-child(1):not(:only-child) { animation: cover-drift 17s ease-in-out infinite alternate; } }
-@keyframes cover-drift { from { transform: translateX(-0.7%); } to { transform: translateX(0.7%); } }
+@keyframes cover-drift { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
 .cover-words { display: grid; gap: 14px; align-content: center; justify-items: start; padding: 36px; }
 .cover-words h3 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.05; }
 .cover-about { font-size: 1.15rem; }
@@ -46,15 +48,18 @@ body.in-story :is(.top, .tabs) { display: none; }
 .sp-layer { animation: sp-fade 650ms ease both; }
 @keyframes sp-fade { from { opacity: 0; } }
 
-.sp-top { position: absolute; z-index: 6; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 14px; padding: calc(4px + var(--safe-t)) var(--edge) 0; pointer-events: none; }
+/* One quiet header. The page's cream fades into the picture beneath it, so the words need no box of their own. */
+.sp-top { position: absolute; z-index: 6; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 14px; padding: calc(2px + var(--safe-t)) var(--edge) 0; pointer-events: none; }
+.sp-top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(var(--sheet) 12%, color-mix(in oklch, var(--sheet) 90%, transparent) 50%, color-mix(in oklch, var(--sheet) 55%, transparent) 75%, transparent); }
 .sp-top > * { pointer-events: auto; }
 .sp-steps { grid-column: 1 / -1; display: flex; }
-.sp-steps a { flex: 1; display: grid; align-items: center; height: 26px; padding: 0 2px; }
-.sp-steps i { height: 5px; border-radius: 3px; background: color-mix(in oklch, var(--card) 72%, var(--ink)); box-shadow: 0 0 0 1px color-mix(in oklch, var(--card) 60%, transparent); transition: background 300ms; }
+.sp-steps a { flex: 1; display: grid; align-items: center; height: 24px; padding: 0 1.5px; }
+.sp-steps i { height: 3px; border-radius: 2px; background: color-mix(in oklch, var(--ink) 22%, transparent); transition: background 300ms; }
 .sp-steps a:hover i { background: var(--muted); }
-.sp-steps a.done i { background: color-mix(in oklch, var(--moss) 62%, var(--card)); }
-.sp-steps a[aria-current] i { background: var(--moss); height: 7px; }
-.sp-name { justify-self: start; padding: 5px 14px 6px; border-radius: 999px; background: color-mix(in oklch, var(--sheet) 86%, transparent); font: 400 1.15rem/1.2 var(--f-title); }
+.sp-steps :is(a.done, a[aria-current]) i { background: var(--moss); }
+.sp-name { justify-self: start; padding: 0 2px 3px; font: 400 1.2rem/1.2 var(--f-title); }
+.sp-close { grid-column: 2; display: grid; place-items: center; width: 44px; height: 44px; margin: -4px -11px 0 0; border-radius: 999px; color: var(--ink); }
+.sp-close:hover { background: var(--hover); }
 
 .sp-nav { position: absolute; z-index: 6; left: var(--edge); bottom: calc(16px + var(--safe-b)); width: 440px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .sp-nav .go { min-width: 130px; }
@@ -231,6 +236,7 @@ body.in-story :is(.top, .tabs) { display: none; }
 @media (max-width: 760px) {
   .cover { grid-template-columns: minmax(0, 1fr); }
   .cover .story-art { min-height: 230px; }
+  .cover .deep { top: -14%; height: 128%; }
   .cover-words { padding: 22px 20px 24px; gap: 11px; }
   .story.card > .story-art { height: 140px; margin: -22px -20px 4px; }
   .sp-nav { right: var(--edge); bottom: calc(10px + var(--safe-b)); width: auto; }

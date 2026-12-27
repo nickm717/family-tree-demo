@@ -1,6 +1,7 @@
 // A painted street whose windows can be lit one at a time, while an evening passes slowly behind the words.
 // Three paintings of the same view: at dusk, at night with every window dark, and at night with every window lit.
 // The windows warm near the hand and stay as they are left; smoke leans away from it; rain rings where it is touched.
+import { tilt } from '../tilt.js';
 import puffSheet from './puffs.webp';
 import { COMMON, VP, clamp, ease, feed, picture, program, texture } from './gl.js';
 
@@ -92,7 +93,7 @@ export async function street(host, { still }, spec) {
     slow = slow * 0.95 + (real > 0.027 && real < 0.5 ? 0.05 : 0);
     if (slow > 0.6 && sharp > 0.8) { sharp = Math.max(0.75, Math.min(devicePixelRatio || 1, sharp) * 0.75); slow = 0; size(); }
     if (calm) { evening = view = 1; look = [0, 0]; } else {
-      now += dt; since += beat; evening = Math.min(1, evening + beat / spec.evening); view += (ease(evening) - view) * (1 - Math.exp(-beat * 0.6)); look = look.map((v, i) => v + (to[i] - v) * (1 - Math.exp(-dt * 3.2)));
+      now += dt; since += beat; evening = Math.min(1, evening + beat / spec.evening); view += (ease(evening) - view) * (1 - Math.exp(-beat * 0.6)); look = look.map((v, i) => v + (clamp(to[i] + (i ? 0 : tilt.x * 1.3), -1.3, 1.3) - v) * (1 - Math.exp(-dt * 3.2)));
       breathe(dt); if (spec.rain && (rain -= dt) < 0) { rain = 0.35; const x = Math.random(); drop([x, Math.random() * (road[0] + road[1] * x)], 0.45); }
     }
     hand[2] += (handTo - hand[2]) * (1 - Math.exp(-dt * (handTo ? 6 : 0.9)));
