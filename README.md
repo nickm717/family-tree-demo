@@ -6,7 +6,7 @@ A family tree website you can make your own: fan and family charts, profiles tha
 
 [See the demo](https://family-tree-demo-neon.vercel.app)
 
-Trying out: a [3D version of the fan](https://family-tree-demo-neon.vercel.app/#tree/depth), also in the menu under the site’s name. Press someone, and the whole family stands up as panels, the past at the back. Drag to move through time and across to other lines.
+Trying out: a [3D version of the fan](https://family-tree-demo-neon.vercel.app/#tree/depth), also in the menu under the site’s name. Press someone, and the whole family stands up as panels, the past at the back. Drag to move through time and across to other lines. A phone shows one person with their parents and child; swipe down for the past, up for the present.
 
 ## Use it for your family
 

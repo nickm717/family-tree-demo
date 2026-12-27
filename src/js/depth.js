@@ -10,6 +10,7 @@ import { family, middle, toward } from './depth-layout.js';
 // A trial version of the fan, at #tree/depth. Choosing someone tips the fan away and stands the whole family up in its place:
 // the past at the back, as far away as the years between births, and each generation side by side as in the fan.
 // Whoever is being read is full size in the middle. Dragging moves through the space: down and up through time, sideways to other lines.
+// A phone shows only that person, their parents behind and their child in front, and is swiped down and up one person at a time.
 const view = document.getElementById('v-fan');
 const CELLS = fanLayout(P, ROOT, { shape: 'full', side: null, maxGen: 99, r0: 76, rMax: 1180 }).cells;
 const F = family(CELLS, ROOT, (id) => yr(P[id].b)), everyone = [...F.people.values()];
@@ -22,11 +23,12 @@ room.hidden = true; stage.tabIndex = 0; stage.setAttribute('role', 'group');
 stage.setAttribute('aria-label', 'The family in 3D, by year of birth. Use the up and down arrow keys to move through time, and left and right to change line.');
 say.setAttribute('role', 'status'); room.append(stage, back, map, say); view.append(room);
 
-const RISE = 28, TURN = 30, SMALL = 0.62, GLIDE = 420; // how far the eye looks down, and from the side; how big the others are; ms to move
+const RISE = 28, SMALL = 0.62, GLIDE = 420; // how far the eye looks down; how big the others are; ms to move
+const turnOf = () => (isPhone() ? 12 : 30); // how far to the side it stands: flatter on a phone, for reading
 const rad = Math.PI / 180, clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v)), mix = (a, b, t) => a + (b - a) * t;
-let here = null, trail = '', panels = null, decades = [], now = null, tall = 0, raf = 0, leaving = 0, opened = 0;
+let here = null, trail = '', panels = null, decades = [], now = null, tall = 0, short = 0, raf = 0, leaving = 0, opened = 0;
 
-const sizes = () => (isPhone() ? { w: 204, h: 262, year: 6.4 } : { w: 290, h: 330, year: 8.4 });
+const sizes = () => (isPhone() ? { w: 246, h: 240, year: 0 } : { w: 290, h: 330, year: 8.4 });
 const size = () => { const s = sizes(); return { ...s, h: Math.max(s.h, tall) }; };
 
 // ---------- what is in it ----------
@@ -56,15 +58,18 @@ function measure() { // all as tall as the one with most to say
   room.style.setProperty('--w', sizes().w + 'px');
   room.classList.add('measuring');
   tall = Math.max(...[...panels.values()].map((p) => p.box.offsetHeight));
-  room.classList.remove('measuring');
+  room.classList.add('closed');
+  short = Math.max(...[...panels.values()].map((p) => p.inner.offsetTop)) + 8; // a name and years, and no more
+  room.classList.remove('measuring', 'closed');
   room.style.setProperty('--h', size().h + 'px');
 }
 
 // ---------- where everything stands ----------
 // The whole room as seen while reading `path`: for each person { x, z, big, seen }
 function scene(path) {
-  const s = size(), slot = s.w * SMALL * 1.1, gen = path.length, year = F.people.get(path).year, at = new Map();
-  const middles = F.rows.map((_, g) => middle(F, path, g)), turn = TURN * rad;
+  if (isPhone()) return nearest(path);
+  const s = size(), few = stage.clientHeight < 520, /* a phone on its side */ slot = s.w * SMALL * 1.1, gen = path.length, year = F.people.get(path).year, at = new Map();
+  const middles = F.rows.map((_, g) => middle(F, path, g)), turn = turnOf() * rad;
   everyone.forEach((p) => {
     const off = p.at - middles[p.gen], z = (p.year - year) * s.year, big = p.path === path ? 1 : 0, line = path.startsWith(p.path);
     const dir = Math.sign(off) || (p.path.endsWith('f') ? -1 : 1);
@@ -74,35 +79,50 @@ function scene(path) {
     else x += (p.gen === gen + 1 ? (dir < 0 ? -0.46 : 0.72) * s.w : 0) - Math.min(0, z) * Math.tan(turn) * 0.85; // parents to either side, and the past straight behind
     const across = x * Math.cos(turn) + z * Math.sin(turn), hides = z > 0 && p.gen >= gen && !big && Math.abs(across) < s.w * 0.6;
     let seen = big ? 1 : hides ? 0 : clamp(4.2 - Math.abs(off), 0, 1) * clamp(z > 0 ? 2 - z / 330 : 2.2 + z / 600, 0, 1);
-    if (p.gen < gen && !line) seen = 0;
-    at.set(p.path, { x, z, big, seen });
+    if ((p.gen < gen && !line) || (few && !isNear(p.path, path))) seen = 0;
+    at.set(p.path, { x, z, big, k: big ? 1 : SMALL, seen });
   });
-  return { year, at };
+  return { year, at, past: s.year, since: s.year };
 }
-const blend = (a, b, t) => ({ year: mix(a.year, b.year, t), at: new Map([...a.at].map(([k, p]) => { const q = b.at.get(k); return [k, { x: mix(p.x, q.x, t), z: mix(p.z, q.z, t), big: mix(p.big, q.big, t), seen: mix(p.seen, q.seen, t) }]; })) });
+const isNear = (p, path) => p === path || p === path.slice(0, -1) || p.slice(0, -1) === path;
+// On a phone generations stand a fixed way apart, so that parents are always in full above, and the child below
+function nearest(path) {
+  const s = size(), gen = path.length, at = new Map(), gap = s.h * 2.75, ahead = s.h * 0.74, tan = Math.tan(turnOf() * rad);
+  const parents = everyone.filter((p) => p.gen === gen + 1 && p.path.startsWith(path)), k = parents.length > 2 ? 0.84 : 1.28, { year } = F.people.get(path);
+  everyone.forEach((p) => {
+    const by = p.gen - gen, i = parents.indexOf(p), big = p.path === path ? 1 : 0, child = by === -1 && path.startsWith(p.path);
+    const side = i >= 0 ? (i - (parents.length - 1) / 2) * (s.w * k + 12) : big ? 0 : child ? s.w * 0.36 : Math.sign(p.at - middle(F, path, p.gen)) * s.w * 1.7;
+    const z = by > 0 ? -gap * by : -ahead * by;
+    at.set(p.path, { x: side - z * tan, z, big, k: big ? 1 : child ? 0.84 : k, seen: isNear(p.path, path) ? 1 : 0 });
+  });
+  const before = parents.length ? year - parents.reduce((n, p) => n + p.year, 0) / parents.length : 30, after = path ? F.people.get(path.slice(0, -1)).year - year : 30;
+  return { year, at, past: gap / before, since: ahead / after };
+}
+const blend = (a, b, t) => ({ year: mix(a.year, b.year, t), past: mix(a.past, b.past, t), since: mix(a.since, b.since, t), at: new Map([...a.at].map(([k, p]) => { const q = b.at.get(k); return [k, { x: mix(p.x, q.x, t), z: mix(p.z, q.z, t), big: mix(p.big, q.big, t), k: mix(p.k, q.k, t), seen: mix(p.seen, q.seen, t) }]; })) });
 
 const px = (n) => n.toFixed(1) + 'px';
 function place(to) {
   now = to;
   const s = size(), inset = profileInset(), phone = isPhone(), wide = stage.clientWidth - inset.right;
-  const tight = stage.clientHeight < (phone ? 620 : 520); // a small phone, or one on its side
-  const top = inset.bottom ? 60 : tight ? (phone ? 150 : 84) : phone ? 190 : 170, low = stage.clientHeight - (inset.bottom ? inset.bottom + 14 : tight ? (phone ? 118 : 92) : phone ? 138 : 146);
-  const all = Math.min(1, (low - top) / (s.h * 1.02)), cx = wide * (phone ? 0.5 : 0.48), cy = low - s.h * 0.5 * all, foot = s.h / 2;
-  const eye = `translate3d(${px(cx)}, ${px(cy)}, 0) scale(${all.toFixed(3)}) rotateX(${-RISE}deg) rotateY(${TURN}deg)`;
+  const tight = stage.clientHeight < 520, foot = s.h / 2; // a phone on its side
+  const top = inset.bottom ? 60 : phone ? map.getBoundingClientRect().bottom + 8 : tight ? 84 : 170, low = stage.clientHeight - (inset.bottom ? inset.bottom + 14 : phone ? 72 : tight ? 92 : 146);
+  const all = Math.min(1, (low - top) / (s.h * (phone ? 1.9 : 1.02)), phone ? wide / (s.w * 1.66) : 1), cx = wide * (phone ? 0.5 : 0.48), cy = phone ? (top + low) / 2 + s.h * 0.06 * all : low - s.h * 0.5 * all;
+  const eye = `translate3d(${px(cx)}, ${px(cy)}, 0) scale(${all.toFixed(3)}) rotateX(${-RISE}deg) rotateY(${turnOf()}deg)`;
   stage.style.perspectiveOrigin = `${px(cx)} ${px(cy)}`;
   const show = (box, seen, transform) => { const off = seen < 0.02; box.style.visibility = off ? 'hidden' : ''; if (!off) { box.style.opacity = seen.toFixed(3); box.style.transform = transform; } };
   to.at.forEach((p, path) => {
-    const { box, link } = panels.get(path), k = mix(SMALL, 1, p.big);
-    show(box, p.seen, `${eye} translate3d(${px(p.x)}, ${px(foot - s.h * k / 2)}, ${px(p.z)}) rotateY(${(-10 * p.big).toFixed(2)}deg) rotateX(${(10 * p.big).toFixed(2)}deg) scale(${k.toFixed(3)}) translate(-50%, -50%)`);
+    const { box, link } = panels.get(path), k = p.k, high = phone ? mix(short, s.h, p.big) : s.h, lean = phone ? 4 : 10;
+    if (p.seen >= 0.02) { box.style.height = phone ? px(high) : ''; box.style.setProperty('--away', (1 - p.big).toFixed(2)); }
+    show(box, p.seen, `${eye} translate3d(${px(p.x)}, ${px(foot - high * k / 2)}, ${px(p.z)}) rotateY(${(-lean * p.big).toFixed(2)}deg) rotateX(${(10 * p.big).toFixed(2)}deg) scale(${k.toFixed(3)}) translate(-50%, -50%)`);
     if (!link) return;
     // A line on the ground from each person to their child
     const c = to.at.get(path.slice(0, -1)), dx = c.x - p.x, dz = c.z - p.z;
     show(link, Math.min(p.seen, c.seen), `${eye} translate3d(${px(p.x)}, ${px(foot)}, ${px(p.z)}) rotateX(90deg) rotateZ(${(Math.atan2(dz, dx) / rad).toFixed(2)}deg) scaleX(${Math.hypot(dx, dz).toFixed(1)})`);
   });
   decades.forEach(({ year, rule, sign }) => {
-    const z = (year - to.year) * s.year, seen = clamp(z > 0 ? 1.6 - z / 330 : 1.3 + z / 1100, 0, 1);
-    show(rule, seen * 0.8, `${eye} translate3d(${px(-s.w * 2.6)}, ${px(foot)}, ${px(z)}) rotateX(90deg)`);
-    show(sign, seen, `${eye} translate3d(${px(-s.w * 0.5 - 44)}, ${px(foot - 11)}, ${px(z)}) translate(-50%, -50%)`);
+    const z = (year - to.year) * (year > to.year ? to.since : to.past), seen = phone ? (year % 20 ? 0 : clamp(z > 0 ? 1.6 - z / 140 : 1.6 + z / 400, 0, 1)) : clamp(z > 0 ? 1.6 - z / 330 : 1.3 + z / 1100, 0, 1);
+    show(rule, seen * 0.8, `${eye} translate3d(${px(-s.w * 2.6 - (phone ? z * Math.tan(turnOf() * rad) : 0))}, ${px(foot)}, ${px(z)}) rotateX(90deg)`);
+    show(sign, seen, `${eye} translate3d(${px(-s.w * 0.5 - (phone ? 32 + z * Math.tan(turnOf() * rad) : 44))}, ${px(foot - 11)}, ${px(z)}) translate(-50%, -50%)`);
   });
 }
 // What changes once, as someone is reached, rather than on every frame
@@ -193,11 +213,11 @@ stage.addEventListener('pointermove', (e) => {
     if (Math.hypot(dx, dy) < 7) return;
     dragged = true; stage.setPointerCapture(e.pointerId); awake(); cancelAnimationFrame(raf);
   }
-  const side = Math.abs(dx) > Math.abs(dy), reach = side ? (isPhone() ? 120 : 200) : (isPhone() ? 95 : 130);
+  const phone = isPhone(), side = !phone && Math.abs(dx) > Math.abs(dy), reach = side ? 200 : 130;
   const to = toward(F, start.from, side ? (dx > 0 ? 'left' : 'right') : dy > 0 ? 'earlier' : 'later', trail), t = Math.min(1, Math.abs(side ? dx : dy) / reach);
   Object.assign(start, { to, t });
   if (to === null) { place(scene(start.from)); return; }
-  if (t === 1) { settleOn(to); place(scene(to)); Object.assign(start, { x: e.clientX, y: e.clientY, from: to, to: null, t: 0 }); return; } // and on to the next
+  if (t === 1 && !phone) { settleOn(to); place(scene(to)); Object.assign(start, { x: e.clientX, y: e.clientY, from: to, to: null, t: 0 }); return; } // and on to the next
   place(blend(scene(start.from), scene(to), t));
 });
 function up(e) {
@@ -205,7 +225,7 @@ function up(e) {
   const { from, to, t } = start; start = null;
   if (!dragged) return;
   setTimeout(() => { dragged = false; }); // after the click that ends a drag
-  settleOn(to !== null && t > 0.22 && e.type === 'pointerup' ? to : from);
+  settleOn(to !== null && t > 0.22 && e.type === 'pointerup' ? to : from); // a short swipe is enough
   glide(scene(here), 260); address();
 }
 stage.addEventListener('pointerup', up);
@@ -218,6 +238,7 @@ room.addEventListener('wheel', (e) => {
   const side = Math.abs(turned[0]) > Math.abs(turned[1]), by = side ? turned[0] : turned[1];
   if (Math.abs(by) < 70) return;
   turned = [0, 0];
+  if (side && isPhone()) return;
   step(side ? (by > 0 ? 'right' : 'left') : by < 0 ? 'earlier' : 'later');
 }, { passive: false });
 document.addEventListener('keydown', (e) => {
@@ -245,7 +266,7 @@ document.addEventListener('keydown', (e) => {
 
 const again = () => { if (here !== null && !view.hidden) { measure(); awake(); place(scene(here)); } };
 new ResizeObserver(() => { if (now && !room.classList.contains('rising')) again(); }).observe(stage);
-document.fonts?.ready.then(again);
+document.fonts?.addEventListener('loadingdone', again); // names wrap differently once their lettering arrives
 onRoute((r) => { if (r.layout !== 'depth') close(true); });
 
 export const DEPTH = { show };
