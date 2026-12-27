@@ -115,6 +115,6 @@ Each story is an object in `src/family/`, listed in `told.js`. The demo’s `tre
 - Links in the text are `{p:<person id>|words}`, `{k:<chart id>|words}` and `{a:<artifact id>|words}`.
 - `know` says how you know: `src` are source ids, and `unsure` is what is not certain. Every scene but the first and last needs it.
 - `history` is about the time or place and not the family. It needs its own source link.
-- `live` puts a moving painting behind the words; see `src/family/live.js` for the choices.
+- `live` puts a moving painting behind the words, on any scene but a map; see `src/family/live.js` for the nine choices. It takes the place of a record or a line, so give those scenes no painting. `art/README.md` says how to make another.
 
 `npm test` checks that every person, document, source and place a story names exists.

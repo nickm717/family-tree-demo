@@ -26,6 +26,7 @@ You will edit text files, and need Node 22 or later. You do not need to write co
 - `data/`: the research. One file per person in `people/`, with sources, documents (`artifacts.json`), the descendants chart (`chart.json`) and the map (`map/`).
 - `src/family/`: the words about this family: page text, stories, map chapters and research notes.
 - `src/js/`, `src/styles/`: the viewer, which works for any family. Plain JavaScript, no framework.
+- `art/`: the scripts that made the paintings, for making your own.
 - `starter/`: what `new-family` begins with.
 - `docs/`: how to make it yours, and what every field means.
 - `scripts/`: checks the data and turns it into the two files the viewer loads.

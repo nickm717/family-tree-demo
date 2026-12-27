@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FAMILY } from '#family/index.js';
 import { LIVE } from '#family/live.js';
@@ -31,6 +32,10 @@ describe.each(Object.entries(TOLD))('the story “%s”', (id, story) => {
     expect(refsIn(story).length).toBeGreaterThan(0);
     expect(story.scenes.filter((s) => (s.art && !ART[s.art]) || (s.live && !LIVE[s.live]))).toEqual([]);
   });
+  it('has a window for everyone at home', () => story.scenes.filter((s) => s.house && s.live).forEach((s) => {
+    const { windows } = JSON.parse(readFileSync(`src/js/live/${s.live}/at.json`, 'utf8'));
+    expect(s.house.map((h) => h.at).filter((n) => !windows.some(([w]) => w === n))).toEqual([]);
+  }));
   it('gives every line in order, parent to child', () => story.scenes.filter((s) => s.line).forEach(({ line }) => line.slice(1).forEach((ids, i) => {
     expect(ids.some((c) => line[i].some((p) => [data.people[c].f, data.people[c].m].includes(p))), ids.join()).toBe(true);
   })));

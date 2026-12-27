@@ -9,6 +9,7 @@ A family tree website: research in `data/`, words about the family in `src/famil
 - When you add a source to `data/sources.json`, add its type to `data/source-types.json`.
 - The map (`data/map/`) is separate from people; update both.
 - No pictures of people. Headstones, documents and scans are fine.
+- Paintings (`src/js/live/<scene>/`) are generated: change the script in `art/render/` and run `art/make.sh`. They show imagined places, never people.
 - Every link goes through `src/js/nav.js` and `routes.js`; old links must keep working.
 - A new key in `src/family/` needs adding to `starter/` too.
 - Run `npm test` and `npm run build` before committing.

@@ -208,9 +208,10 @@ function lightHouse(house, x) {
     const W = liveBox.clientWidth, H = liveBox.clientHeight, w = info.offsetWidth, h = info.offsetHeight, right = p.x + p.w / 2 + 14, left = right + w > W - 12 ? p.x - p.w / 2 - 14 - w : right;
     info.style.transform = narrow() ? `translate(10px, ${H - h - 40}px)` : `translate(${Math.max(12, left)}px, ${Math.max(96, Math.min(H - h - 24, p.y - h / 2))}px)`;
   };
-  x.press = (at) => show(house.find((w) => w.at === at));
+  x.press = (at) => { const w = house.find((h) => h.at === at); if (w) show(w); else x.light(at); }; // a neighbour’s window only lights
   x.each = (all) => all.forEach((p) => {
     const t = tags.find((b) => b.dataset.at === p.name);
+    if (!t) return;
     if (p.lit > 0.6) shown[p.name] ??= performance.now();
     t.classList.toggle('on', shown[p.name] != null && performance.now() - shown[p.name] < 5000 && !open);
     t.style.transform = `translate(${p.x}px, ${p.y + p.h / 2}px) translate(-50%, -40%)`;

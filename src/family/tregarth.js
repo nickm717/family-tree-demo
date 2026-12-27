@@ -1,8 +1,8 @@
 // The long story, told scene by scene. The family is invented; `history` is real and cites real sources.
-// Every kind of scene is explained in the README.
-import cover from '../js/live/shore/cover.webp';
-import back from '../js/live/shore/back.webp';
-import front from '../js/live/shore/front.webp';
+// Every kind of scene is explained in docs/DATA-MODEL.md.
+import back from '../js/live/mine/back.webp';
+import cover from '../js/live/mine/cover.webp';
+import front from '../js/live/mine/front.webp';
 
 const ABOUT = 'A tin miner in Cornwall had five children who grew up, and every one of them left. This is how one of them, meaning to go somewhere else, ended up in Halifax, and how that leads to Juniper.';
 
@@ -11,7 +11,7 @@ export const tregarth = {
   refs: ['jory', 'morwenna', 'william', 'edmund', 'loveday', 'jenifer'],
   follow: [['#tree/tregarth/k0', 'See everyone descended from Jory ›'], ['#tree/fan/william', 'William’s ancestors ›']],
   scenes: [
-    { kind: 'cover', art: 'shore', live: 'shore', title: 'The one who ran out of money', text: [ABOUT] },
+    { kind: 'cover', art: 'shore', live: 'mine', title: 'The one who ran out of money', text: [ABOUT] },
 
     { kind: 'map', kicker: '1834–1857 · Cornwall', title: 'From the boats to the mine',
       text: ['{p:jory|Jory Tregarth} was born at St Agnes in about 1834, the son of {p:petrok|a fisherman}. By the time he was grown he was a tin miner a few miles inland, at Redruth.', 'He {a:jory-marriage-1857|married there} in September 1857. He signed the register. {p:morwenna|Morwenna Nance}, who was 19, made her mark.'],
@@ -34,7 +34,7 @@ export const tregarth = {
         routes: [['redruth', 'moonta'], ['redruth', 'calumet'], ['redruth', 'halifax-ns'], ['redruth', 'johannesburg']] },
       know: { src: ['tregarth-chart', 'loveday-letters', 'redruth-bap'], unsure: 'The years come from the chart Jenifer drew in 1958. Jacca’s burial is probably his, though the clerk wrote “Jack.”' } },
 
-    { kind: 'art', art: 'ship', live: 'crossing', kicker: '1884 · The Atlantic', title: 'William crosses, at seventeen',
+    { kind: 'art', art: 'ship', live: 'light', kicker: '1884 · The Atlantic', title: 'William crosses, at seventeen',
       text: ['We know the year {p:william|William} arrived, because he gave it to the census taker in 1911. We do not know the ship.', 'He used to say that he was sick for eight days, and then so hungry that he spent his Michigan money on dinners.'],
       history: { text: 'Steamers from Liverpool called at Halifax with the mail. On her first voyage, in March 1881, the Allan Line’s Parisian took eleven days. We are not suggesting William was aboard.', src: [['Parisian, Norway Heritage', 'https://www.norwayheritage.com/p_ship.asp?sh=paris']] },
       know: { src: ['cen11', 'loveday-letters'], unsure: 'The story about the dinners is Loveday’s, written down forty years later.' } },
@@ -44,7 +44,7 @@ export const tregarth = {
       record: { artifact: 'tregarth-marriage-1894', mark: 4, rows: [['Groom', 'William Tregarth, 27, carpenter'], ['Bride', 'Clara Boone, 24'], ['Married', '12 June 1894, Halifax'], ['Born', 'Cornwall, England'], ['His parents', 'Jory and Morwenna']] },
       know: { src: ['ns-civil'] } },
 
-    { kind: 'house', live: 'porch', kicker: 'June 1911 · Halifax', title: 'Who was at home?',
+    { kind: 'house', live: 'home', kicker: 'June 1911 · Halifax', title: 'Who was at home?',
       text: ['By 1911 there were {a:halifax-census-1911|seven of them in one house}. {p:morwenna|Morwenna} had crossed the ocean at 65, a widow, to live with the son she had last seen when he was 17. Her youngest, {p:jenifer|Jenifer}, followed a year later.'],
       house: [
         { at: 'down1', name: 'Clara', note: 'She ran the house, and later took in lodgers.', ref: 'p:clara' },

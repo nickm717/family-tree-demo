@@ -6,3 +6,6 @@ public/mapdata.json
 public/artifacts
 .env*
 .DS_Store
+venv/
+renders/
+__pycache__/

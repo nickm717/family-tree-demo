@@ -3,7 +3,6 @@
 // The windows warm near the hand and stay as they are left; smoke leans away from it; rain rings where it is touched.
 import puffSheet from './puffs.webp';
 import { COMMON, VP, clamp, ease, feed, picture, program, texture } from './gl.js';
-import { hush } from './whistle.js';
 
 const MAX = 28;
 const VS = 'attribute vec2 a;varying vec2 uv;uniform vec4 box;void main(){uv=a;gl_Position=vec4(a*box.xy+box.zw,0,1);}';
@@ -118,7 +117,7 @@ export async function street(host, { still }, spec) {
     light(name) { const w = wins.find((x) => x.name === name); if (w) w.set = 1; },
     // Begins at dusk each time the scene is opened; `quiet` keeps back whatever the scene is waiting to show
     start(quiet) { hold = !!quiet; evening = view = since = 0; wins.forEach((w) => { w.set = null; w.lit = spec.light(w.name, 0); }); if (!raf) { size(); prev = performance.now(); raf = requestAnimationFrame(frame); } },
-    stop() { cancelAnimationFrame(raf); raf = 0; handTo = 0; hush(); },
+    stop() { cancelAnimationFrame(raf); raf = 0; handTo = 0; },
   };
   return scene;
 }
