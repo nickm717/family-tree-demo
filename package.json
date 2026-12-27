@@ -18,7 +18,13 @@
     "new-person": "node scripts/new-person.mjs"
   },
   "devDependencies": {
+    "@geo-maps/earth-lakes-10km": "0.6.0",
+    "@geo-maps/earth-rivers-10km": "0.6.0",
+    "d3": "7.9.0",
+    "topojson-client": "3.1.0",
+    "us-atlas": "3.0.1",
     "vite": "^8.3.4",
-    "vitest": "^5.0.4"
+    "vitest": "^5.0.4",
+    "world-atlas": "2.0.2"
   }
 }

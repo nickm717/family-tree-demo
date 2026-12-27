@@ -5,7 +5,7 @@ import { el, refName, refSub } from './helpers.js';
 import { closeRef, current, isPhone, isProfileOpen, onRoute, openOnChart, openPerson, openRef as openAny, profileInset } from './nav.js';
 import { popover } from './popover.js';
 import { deepen, tint } from './fan-layout.js';
-import { loadLibs, loadWorld } from './geo.js';
+import { loadLakes, loadLibs, loadRivers, loadStates, loadWorld } from './geo.js';
 import { groupPlaces, label, radius, regionOf, ribbons, shoreOf, unitOf } from './map-groups.js';
 
   // ---------- family map ----------
@@ -58,14 +58,13 @@ import { groupPlaces, label, radius, regionOf, ribbons, shoreOf, unitOf } from '
         .catch(function () { loadingEl.hidden = false; loadingEl.textContent = 'The map outline could not load. The places are still shown; check your connection and reopen this tab.'; if (ready) renderBase(); });
     }
     function loadGeo() {
-      var J = 'https://cdn.jsdelivr.net/npm/';
       return Promise.all([
         loadWorld(),
-        import(J + 'us-atlas@3.0.1/states-10m.json/+esm').catch(function () { return null; }),
-        import(J + '@geo-maps/earth-lakes-10km@0.6.0/map.geo.json/+esm').catch(function () { return null; }),
-        import(J + '@geo-maps/earth-rivers-10km@0.6.0/map.geo.json/+esm').catch(function () { return null; })
+        loadStates().catch(function () { return null; }),
+        loadLakes().catch(function () { return null; }),
+        loadRivers().catch(function () { return null; })
       ]).then(function (m) {
-        var w = m[0], us = m[1] && m[1].default, lakes = m[2] && m[2].default, rivers = m[3] && m[3].default;
+        var w = m[0], us = m[1], lakes = m[2], rivers = m[3];
         GEO = {
           land: topojson.feature(w, w.objects.land),
           borders: topojson.mesh(w, w.objects.countries, function (a, b) { return a !== b; }),

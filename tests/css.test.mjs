@@ -25,4 +25,9 @@ describe('page and styles', () => {
     linked.forEach((f) => expect(existsSync(src('styles/' + f)), f).toBe(true));
     expect(linked.toSorted()).toEqual(readdirSync(src('styles')).filter((f) => f.endsWith('.css')).toSorted());
   });
+  it('loads no scripts or map outlines from other sites', () => readdirSync(src('js')).filter((f) => f.endsWith('.js')).forEach((f) => expect(readFileSync(src('js/' + f), 'utf8'), f).not.toMatch(/(cdnjs|jsdelivr|unpkg)\./)));
+  it('includes every part of the map library that the code uses', () => {
+    const lib = readFileSync(src('js/geo-lib.js'), 'utf8');
+    readdirSync(src('js')).filter((f) => f.endsWith('.js')).forEach((f) => [...readFileSync(src('js/' + f), 'utf8').matchAll(/\b(?:d3|topojson)\.(\w+)/g)].forEach((m) => expect(lib, f).toMatch(new RegExp(`\\b${m[1]}\\b`))));
+  });
 });
