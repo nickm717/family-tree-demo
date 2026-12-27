@@ -35,3 +35,7 @@ You will edit text files, and need Node 22 or later. You do not need to write co
 ## Credits
 
 Coastlines are from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain. The paintings and documents are original. The paintings show imagined places.
+
+## License
+
+[MIT](LICENSE). Use it, change it and share it; keep the copyright notice.
